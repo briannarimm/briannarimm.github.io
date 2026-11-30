@@ -77,6 +77,10 @@ guides:
     url: /fm27-guides/fortuna-dusseldorf/
     note: From the second tier upward
     xml: false
+  - title: Personal styling
+    url: /personal-styling/
+    note: My hair care routine, with makeup to come
+    xml: false
 
 elsewhere:
   - title: Blog
