@@ -275,6 +275,10 @@ footer p { margin: 0; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
 }
+/* The same, when a visitor turns on Reduce motion in a page menu (stored as localStorage "motion"). */
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation: none !important; transition: none !important; }
+:root[data-motion="reduce"] { scroll-behavior: auto; }
+:root[data-motion="reduce"].js .reveal { opacity: 1; transform: none; }
 
 /* ---------- portrait ---------- */
 .portrait { margin: 0; justify-self: center; width: min(100%, 23rem); }
