@@ -2,7 +2,7 @@ document.documentElement.classList.add("js");
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.motion === "reduce";
 
 // Theme toggle: dark by default, follows the system until the visitor chooses.
 // The choice is kept in localStorage under "theme"; head.html applies it before first paint.

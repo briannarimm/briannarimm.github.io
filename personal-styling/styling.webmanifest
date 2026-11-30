@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /personal-styling/styling.webmanifest
+---
+{
+  "name": "Personal styling",
+  "short_name": "Styling",
+  "description": "Hair and makeup: products, routines, checklists and timers.",
+  "id": "/personal-styling/",
+  "start_url": "/personal-styling/",
+  "scope": "/personal-styling/",
+  "display": "standalone",
+  "background_color": "#0a0e13",
+  "theme_color": "#0a0e13",
+  "icons": [
+    { "src": "/images/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

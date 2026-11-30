@@ -5,6 +5,8 @@
     try {
       var t = localStorage.getItem("theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      // Reduce motion chosen in a page menu (personal styling). Adds to the system setting, never overrides it.
+      if (localStorage.getItem("motion") === "reduce") document.documentElement.setAttribute("data-motion", "reduce");
     } catch (e) {}
   })();
 </script>
@@ -33,7 +35,7 @@
 {%- endif %}
 <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
-<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<link rel="manifest" href="{{ page.manifest | default: '/site.webmanifest' | relative_url }}">
 <link rel="author" type="text/plain" href="{{ '/humans.txt' | relative_url }}">
 <link rel="alternate" type="application/json" title="{{ site.collection_name }} (JSON)" href="{{ '/items.json' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
