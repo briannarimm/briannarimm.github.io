@@ -1,0 +1,8 @@
+{%- comment -%} One paper or project as a short text entry (home page). Parameter: item. {%- endcomment -%}
+{%- assign it = include.item %}
+{%- if it.category == "paper" %}{% assign cat_label = "Paper" %}{% else %}{% assign cat_label = "Project" %}{% endif %}
+<article class="brief">
+  <p class="brief-kind">{{ it.display_tag | default: cat_label }}{% if it.ai_assisted %} <span class="badge">AI-assisted</span>{% endif %}</p>
+  <h3><a href="{{ it.url | relative_url }}">{{ it.title }}</a></h3>
+  <p class="brief-text">{{ it.description }}</p>
+</article>

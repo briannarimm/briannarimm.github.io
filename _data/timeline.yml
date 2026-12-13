@@ -1,0 +1,74 @@
+# The home page timeline: everything with a date, newest first.
+# side: "work" (left column: experience) or "study" (right column: education and presentations).
+# year: the row of the timeline the entry sits in (the year it ended, or will end).
+- year: 2028
+  side: study
+  kind: Education
+  when: "Expected May 2028"
+  title: "Master of Library and Information Science"
+  org: "University of Missouri School of Information Science and Learning Technologies"
+
+- year: 2026
+  side: work
+  when: "Aug 2026 – present"
+  title: "Graduate Professional Assistant"
+  org: "University of Missouri School of Law Library · Columbia, MO"
+  text: "Lead and train six reference assistants in desk procedures, inquiry triage, and advanced research support. Assist pro se patrons, students, faculty, and attorneys with Westlaw Public, digital databases, and print resources. Developed and published an Employment & Labor Law LibGuide for self-represented litigants, practitioners, and scholars. Curate displays of faculty publications and institutional scholarship."
+
+- year: 2026
+  side: work
+  when: "Sep 2025 – May 2026"
+  title: "Research Assistant to Associate Dean Erika Lietzan"
+  org: "University of Missouri School of Law · Columbia, MO"
+  text: "Researched and vetted prospective senior faculty candidates at peer institutions by evaluating publication records, citation metrics, and scholarly profiles. Compiled the findings in Excel for the Faculty Appointments Committee."
+
+- year: 2026
+  side: study
+  kind: Education
+  when: "May 2026"
+  title: "Juris Doctor"
+  org: "University of Missouri School of Law"
+  text: "CALI Excellence for the Future Awards in Federal Courts and FDA Law & Policy; William Howard Award for Federal Courts; Associate Managing Editor, <em>Journal of Dispute Resolution</em>; Secretary, OUTLaw"
+
+- year: 2025
+  side: work
+  when: "Feb 2025 – Sep 2025"
+  title: "Law Clerk"
+  org: "TGH Litigation · Columbia, MO"
+  text: "Drafted oppositions to motions to dismiss and legal memoranda in civil litigation, and reviewed documents and facts in employment discrimination and whistleblower retaliation matters."
+
+- year: 2024
+  side: work
+  when: "Jul 2024 – Dec 2024"
+  title: "Teaching & Research Assistant to Professor Renee Henson"
+  org: "University of Missouri School of Law · Columbia, MO"
+  text: "Verified citations and sources for <em>Government-Backed Insurance for Artificial Intelligence Technologies</em>, 41 Ga. St. U. L. Rev. 559 (2025). Supported the 1L Lawyering course by managing records, holding office hours, and drafting study materials."
+
+- year: 2024
+  side: work
+  when: "May 2024 – Jul 2024"
+  title: "Summer Associate"
+  org: "Spencer Fane LLP · Springfield, MO"
+  text: "Drafted client memoranda on grant administrative appeals and banking compliance, plus bankruptcy, estate planning, and probate documents."
+
+- year: 2023
+  side: study
+  kind: Education
+  when: "May 2023"
+  title: "B.A. in Religious Studies, cum laude"
+  org: "University of Missouri"
+  text: "Hesburgh Scholarship; Outstanding Undergraduate Student in Religious Studies"
+
+- year: 2023
+  side: study
+  kind: Presentation
+  when: "May 2023"
+  title: "<em>Examining Minority Portrayals in African American News Sites</em>"
+  org: "Co-author. MU Department of Communication Week and MU Undergraduate Research Forum, Columbia, MO"
+
+- year: 2021
+  side: study
+  kind: Presentation
+  when: "Nov 2020 and Nov 2021"
+  title: "<em>Falling into the Same Patterns? An Examination of Minority Portrayals in Minority-Focused News Outlets</em>"
+  org: "Co-author. National Communication Association Annual Convention, Seattle, WA and online"

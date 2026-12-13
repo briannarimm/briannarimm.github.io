@@ -1,12 +1,19 @@
-{%- if page.url == "/" %}{% assign home = "" %}{% else %}{% assign home = "/" | relative_url %}{% endif %}
+{%- comment -%}
+  One navigation for the whole site. The blog (blog.briannaimm.com) shows the same four links in
+  the same order: Home, Blog, Archive, Papers & Projects. The link for the part of the site the
+  reader is in carries aria-current.
+{%- endcomment -%}
+{%- assign in_items = false %}{% if page.url contains "/items/" %}{% assign in_items = true %}{% endif %}
 <header class="site-header">
-  <a class="brand" href="{% if page.url == '/' %}#top{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="Brianna Imm, home">{% include wordmark.html id="wm-nav" label="false" %}</a>
-  <nav aria-label="Primary">
-    <a href="{{ home }}#about">About</a>
-    <a href="{{ home }}#experience">Experience</a>
-    <a href="{{ home }}#work">Work</a>
-    <a href="https://blog.briannaimm.com/">Blog</a>
-    <a href="{{ home }}#links">Elsewhere</a>
-    <button class="theme-toggle" type="button" data-theme-toggle hidden><svg class="ico" aria-hidden="true"><use href="#sun"/></svg><span>Light</span></button>
-  </nav>
+  <div class="container nav">
+    <div class="brand-group">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Brianna Imm, home">{% include wordmark.html id="wm-nav" label="false" %}</a>
+    </div>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="https://blog.briannaimm.com/">Blog</a>
+      <a href="https://blog.briannaimm.com/archive">Archive</a>
+      <a href="{{ '/items/' | relative_url }}"{% if page.url == "/items/" %} aria-current="page"{% elsif in_items %} aria-current="true"{% endif %}>Papers &amp; Projects</a>
+    </nav>
+  </div>
 </header>

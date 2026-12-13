@@ -1,0 +1,11 @@
+{%- comment -%} The header of pages that keep the earlier dark design (layout: classic). Same links as header.html. {%- endcomment -%}
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Brianna Imm, home">{% include wordmark.html id="wm-nav" label="false" %}</a>
+  <nav aria-label="Primary">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="https://blog.briannaimm.com/">Blog</a>
+    <a href="https://blog.briannaimm.com/archive">Archive</a>
+    <a href="{{ '/items/' | relative_url }}">Papers &amp; Projects</a>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden><svg class="ico" aria-hidden="true"><use href="#sun"/></svg><span>Light</span></button>
+  </nav>
+</header>

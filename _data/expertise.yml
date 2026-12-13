@@ -1,0 +1,12 @@
+# Areas of expertise on the home page, each with the tools that go with it.
+- title: "Reference & research services"
+  text: "Reference desk leadership, inquiry triage, and research support with databases and print collections."
+  tools: ["Westlaw CoCounsel", "Lexis+ AI", "Bloomberg Law", "HeinOnline"]
+- title: "Instructional design & curation"
+  text: "Research guides, faculty scholarship displays, and support for the first-year legal writing curriculum."
+  tools: ["LibGuides"]
+- title: "Legal research & analytics"
+  text: "Statutory, regulatory, and case law research; citation verification; academic vetting; and legislative tracking through APIs."
+  tools: ["CourtListener API", "LegiScan API"]
+- title: "Legal informatics & technology"
+  tools: ["Python (pandas, machine learning, OpenAI and Anthropic APIs)", "HTML/CSS", "JavaScript", "AWS", "Google Cloud"]
