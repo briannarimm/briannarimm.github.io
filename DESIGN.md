@@ -1,209 +1,223 @@
 # Design language
 
-A reusable spec for the look and feel of briannaimm.com. Hand this file to a person or to Claude when building another page, and the result should read as the same family.
+A reusable spec for the look and feel of briannaimm.com: the main site (`www.briannaimm.com`) and the blog (`blog.briannaimm.com`). Hand this file to a person or to Claude when building another page, and the result should read as part of the same site.
 
-**In one sentence:** a dark, quiet stage lit by slow dusty-blue and dusty-pink light, with editorial serif titles, clean sans-serif text, depth from soft gradients and shadows, and small, deliberate motion.
+**In one sentence:** a newspaper page: white paper, near-black type, hairline and black rules, a headline serif, a text serif, a small sans for labels, and the trans flag's blue and pink as thin lines of color.
 
-The source of truth is [style.css](style.css) and [script.js](script.js). This document explains the intent so you can apply it to new layouts, not just copy the old ones.
+The look follows a newspaper data desk, in the manner of The New York Times' The Upshot. The owner chose it in December 2026. It replaced the earlier dark design.
 
-**Changing this document:** change DESIGN.md only on an explicit request from Brianna. An explicit request is enough; no other approval is needed. Keep the copy in the blog repository (`bri-blog/DESIGN.md`) the same as this one.
+**Source of truth**
+
+| Site | Files |
+| --- | --- |
+| Main site (`briannarimm.github.io`) | `paper.css`, `paper.js`, `_includes/header.html`, `_includes/footer.html` |
+| Blog (`bri-blog`) | `resources/css/app.css`, `resources/css/home.css`, `resources/css/article.css`, `resources/js/app.js` |
+
+This document explains the intent so you can apply it to new layouts, not just copy the old ones. The two sites define the same tokens by hand. When a token changes in one, change it in the other.
+
+**Changing this document:** change DESIGN.md only on an explicit request from Brianna. An explicit request is enough; no other approval is needed. Keep the copy in the blog repository (`bri-blog/DESIGN.md`) the same as the copy in the main site repository.
+
+**Pages that keep the earlier dark design:** `/personal-styling/` (`layout: classic`, `style.css`, `script.js`) and the stand-alone tools that carry their own styles, for example `/election/`, `/missouri-results/` and `/equation-workbench/`. Do not use that design for a new page. Its description is in the history of this file.
 
 ---
 
 ## 1. Principles
 
-1. **Sleek, not techy.** No neon, no monospace, no terminal motifs, no emoji. Prefer soft, desaturated color and a warm serif over cold saturation (cyan, magenta).
-2. **Dark stage, soft light.** Near-black background; color arrives as blurred, slow-moving light behind the content, never as flat fills.
-3. **Editorial hierarchy.** A serif for titles and h1, small uppercase labels for metadata, and a calm sans-serif for every other heading and for reading.
-4. **One accent at a time.** Blue is the primary accent, for links, icons, and active states. Pink is the secondary, for tags, dates, and labels. The two meet only in the blue-to-pink gradient. Indigo shows up only in the background and the focus ring.
-5. **Motion is garnish.** Everything animated is slow, small, or triggered by the user, and every animation turns off for `prefers-reduced-motion`.
-6. **Depth on purpose.** Gradients and layered shadows make cards and buttons feel physical, never flat and never skeuomorphic.
-7. **Content first.** Glass cards and glow frame the content. They never compete with it.
+1. **A newspaper, not an app.** White page, columns, rules, and type. No cards, no gradients as fills, no shadows, no glow, no glass, no pill shapes.
+2. **Rules do the work of boxes.** A 2px black rule opens a page or a section. A 1px black rule opens a column or a small block. A grey hairline separates items and columns. Nothing has a border on all four sides unless it is a control or a call-out link.
+3. **Three type roles.** A headline serif for names, titles and headings. A text serif for reading. A sans only for small labels: navigation, dates, tags, buttons, tables, charts, captions.
+4. **Dense, not crowded.** Use columns before you use length. White space separates groups; it is not decoration. A page with a short story does not need a tall hero.
+5. **Color is rare.** Text is black or grey. Blue is for links. Pink is for the small labels over a headline. The trans flag's colors appear only as thin lines.
+6. **Content first.** Details open on request (a timeline entry, a data table under a chart). The first screen shows who, what and where to go next.
+7. **Motion is almost absent.** Hover states and small transitions only. Everything stops under `prefers-reduced-motion`.
 
 ---
 
 ## 2. Color
 
-Define everything as CSS custom properties on `:root`. The site is dark by default. A light theme is available (see "Themes" below).
+Define everything as CSS custom properties on `:root`. The sites are light only (`color-scheme: light`). There is no dark theme and no theme toggle.
 
-### Dark (default)
+### Page
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--bg` | `#0a0e13` | Page background (Ink). Also the text color on gradient buttons and the active filter |
-| `--fg` | `#f3f1ec` | Headlines and primary text (warm off-white, never pure white) |
-| `--muted` | `#9aa3ad` | Body copy on cards, nav links, captions, footer |
-| `--card` | `rgba(255,255,255,0.04)` | Glass fill for pills and chips |
-| `--border` | `rgba(255,255,255,0.09)` | Hairlines, card and chip borders |
-| `--wm-blue` | `#a5c5e2` | Wordmark Blue. Fills and the gradient (for example the active filter) |
-| `--wm-pink` | `#e3b7c3` | Wordmark Pink. Fills and the gradient |
-| `--wm-white` | `#e6e6ec` | Wordmark White. The wordmark's period on dark |
-| `--wm-period` | `#e6e6ec` | The period of the inline wordmark (switches with the theme) |
-| `--accent-blue` | `#a5c5e2` | Primary accent: links, icons, section numbers, timeline dots and organizations, hover rings, active states |
-| `--accent-pink` | `#e3b7c3` | Secondary accent: tags, dates, sidebar labels |
-| `--c` (indigo) | `#7f95e8` | Focus outline only |
-| `--grad` | `linear-gradient(120deg, #a5c5e2, #e3b7c3)` | The brand gradient: primary buttons, primary link pills, featured hairlines |
-| `--shadow-1` | `0 1px 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.6)` | Resting depth on cards and tiles |
-| `--shadow-2` | `0 20px 60px -24px rgba(165,197,226,0.45)` | Hover and focus lift |
-| `--card-fill` | `linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))` | Card and tile fill |
-| `--btn-depth` | `inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.25)` | Top highlight and bottom edge of gradient buttons |
-| `--text-soft` | `#d6d2e4` | Long-form reading paragraphs (About, item pages) |
-| `--hover-line` | `rgba(255,255,255,0.3)` | Hover border on secondary buttons and filters |
-| `--dot` | `rgba(255,255,255,0.22)` | Inactive carousel dots |
-| `--code-bg` | `rgba(255,255,255,0.07)` | Inline code and code blocks |
-| `--frame-mid`, `--spot`, `--aurora-k` | see sections 5 and 6 | Portrait frame middle stop, spotlight color, aurora opacity factor |
+| Token | Value | Use | Contrast on white |
+| --- | --- | --- | --- |
+| `--bg` | `#fff` | Page background | |
+| `--fg` | `#121212` | Headlines, primary text, black rules, solid buttons | 18.7:1 |
+| `--text-soft` | `#363636` | Reading text, standfirsts, descriptions | 12.1:1 |
+| `--muted` | `#5a5a5a` | Dates, bylines, captions, footer, secondary labels | 6.9:1 |
+| `--border` | `#dfdfdf` | Hairlines between items and between columns | |
+| `--rule` | `#c7c7c7` | Borders of tags, inputs and small outlined marks | |
+| `--card-fill` | `#f7f7f5` | Hover fill of buttons; background of image wells and code blocks | |
+| `--code-bg` | `#f3f3f1` | Inline code | |
+| `--accent-blue` | `#365f86` | Links; organizations in the timeline; section numbers in posts | 6.7:1 |
+| `--accent-pink` | `#94475f` | Eyebrow labels over a headline; the kind of an entry (Paper, Education) | 6.3:1 |
+| `--c` | `#4a5fc9` | Focus outline only | 5.6:1 |
+| `--wm-period` | `#0a0e13` | The period of the wordmark | |
 
-Contrast on `--bg`: `--fg` 17.1:1, `--muted` 7.6:1, blue 10.8:1, pink 10.9:1. Ink on blue or pink is 10.8:1 or more.
+On the blog, the two accents and the fonts can be changed in Site settings. The values above are the defaults. The main site has fixed values.
 
-### Light
-
-Set under `:root[data-theme="light"]`, and under `@media (prefers-color-scheme: light)` for visitors who did not choose.
+### Trans flag colors
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#f6f3ec` | Warm paper background |
-| `--fg` | `#15181d` | Primary text (16.1:1) |
-| `--muted` | `#5d6670` | Secondary text (5.3:1) |
-| `--card` | `rgba(255,255,255,0.65)` | Glass fill |
-| `--border` | `rgba(21,24,29,0.10)` | Hairlines |
-| `--accent-blue` | `#365f86` | Blue for text, icons, and active states (6.0:1) |
-| `--accent-pink` | `#94475f` | Pink for tags and labels (5.7:1) |
-| `--c` | `#4a5fc9` | Focus outline (5.0:1) |
-| `--wm-period` | `#0a0e13` | The wordmark's period on light |
-| `--card-fill` | `linear-gradient(160deg, rgba(21,24,29,0.07), rgba(21,24,29,0.02))` | Card and tile fill |
-| `--text-soft` | `#15181d` | Long-form reading paragraphs |
-| `--hover-line` | `rgba(21,24,29,0.3)` | Hover borders |
-| `--dot` | `rgba(21,24,29,0.22)` | Inactive carousel dots |
-| `--code-bg` | `rgba(21,24,29,0.06)` | Code backgrounds |
-| `--frame-mid`, `--spot`, `--aurora-k` | `rgba(21,24,29,0.04)`, `rgba(10,14,19,0.05)`, `0.5` | Portrait frame middle stop, spotlight, half-strength aurora |
+| `--trans-blue` | `#5bcefa` | Decoration only |
+| `--trans-pink` | `#f5a9b8` | Decoration only |
+| `--trans-stripe` | `linear-gradient(90deg, blue 0 20%, pink 20% 40%, #fff 40% 60%, pink 60% 80%, blue 80%)` | The 4px stripe over the header |
+| `--trans-fade` | `linear-gradient(90deg, var(--trans-blue), var(--trans-pink))` | The 2px underline of the current page or filter; the reading progress bar; the mark under a year in the timeline |
 
-`--wm-blue`, `--wm-pink`, `--grad`, `--shadow-1`, and `--shadow-2` keep the same values in both themes.
+These two colors are too light for text or for marks that carry data (1.8:1 and 1.9:1 on white). Use them as lines 2px to 4px thick, or as the 4px left edge of a call-out link. Text selection uses a pink tint, `#fbd3dc`.
 
-**Rules**
+### Figures and charts
 
-- Components use `--accent-blue` and `--accent-pink`, which switch with the theme. Use `--wm-blue`, `--wm-pink`, and `--grad` only as fills.
-- Never use the pastels (`#a5c5e2`, `#e3b7c3`) as text on the light theme.
-- One accent color per element.
-- Body paragraphs inside cards use `--muted`. Long-form reading paragraphs use the softer `--text-soft`.
-- Never use `--fg` at full strength for large blocks of small text on dark; it glares.
-- No gradient text anywhere. The name in the header and hero is the SVG wordmark (section 10).
-- Keep contrast at or above WCAG AA in both themes.
+| Token | Value | Use |
+| --- | --- | --- |
+| `--fig-blue` | `#2f8fcb` | Marks of a chart with one series: bars, columns, dots, timeline dots, the mark over a big number (3.6:1) |
+| `--fig-pink` | `#d9588c` | The highlighted mark of such a chart (3.7:1) |
+| `--series-1` to `--series-6` | `#2c68a8`, `#d2622d`, `#2a9d8f`, `#a8456a`, `#b88a12`, `#6b5ca5` | Lines and segments of a chart with more than one series, in this order |
+| `--series-muted` | `#b9b9b9` | The lines that are not the focus of a line or slope chart |
 
-**Retired.** Do not use these values. They belong to the earlier gold palette: gold `#d8b47a`, light gold `#ecd3a6`, burnished gold `#b8894a`, emerald `#1f8f78`, teal `#6fcdb3` and `#1a6f66`, periwinkle `#9fb0f5`, the gold-teal-indigo gradient, and the tokens `--a` and `--b`.
+All chart colors pass 3:1 on white as graphic marks. Chart text is black or grey, never a series color.
+
+### Aside tints (blog posts)
+
+Each aside color is a background, a border and a label that passes 4.5:1 on the background: blue `#eaf1f8` / `#2b4e6f`, pink `#f8ecef` / `#7d3a50`, gold `#fbf3df` / `#6e4f0b`, green `#e9f3ec` / `#2f5d40`, violet `#eeedf8` / `#3a4aa6`, dark `#1d2229` with label `#a5c5e2`. An aside is a tint under a 2px top rule in its label color.
+
+### Rules
+
+- Text is `--fg`, `--text-soft` or `--muted`. Links are `--accent-blue` and turn `--fg` on hover.
+- One accent per element. Pink is for small uppercase labels only.
+- Never use `--trans-blue`, `--trans-pink` or the wordmark pastels (`#a5c5e2`, `#e3b7c3`) as text.
+- No gradient text. No gradient fills other than the two trans tokens and the pale placeholder behind a missing image.
+- Keep contrast at or above WCAG AA: 4.5:1 for text, 3:1 for marks that carry data.
+
+**Retired.** Do not use these on new pages. They belong to the earlier designs: the dark page `#0a0e13` with off-white text, warm paper `#f6f3ec`, glass fills and `--card`, the aurora blobs and the spotlight, `--grad` as a button fill, `--shadow-1`, `--shadow-2` and `--btn-depth`, and the gold palette (`#d8b47a`, `#ecd3a6`, `#b8894a`, `#1f8f78`, `#6fcdb3`, `#1a6f66`, `#9fb0f5`).
 
 ---
 
 ## 3. Typography
 
-| Role | Font | Notes |
-| --- | --- | --- |
-| Titles and main headings (h1): page, site, and item titles | **Merriweather** (400; 700 sparingly, for small titles) | Token `--serif`. Fallback `Georgia, "Times New Roman", serif` |
-| Everything else: h2 to h6, body, UI, labels, buttons, numbers | **Lato** (400 and 700; 300 sparingly for very large text; italic 400) | Token `--sans`. Fallback `system-ui, -apple-system, "Segoe UI", sans-serif` |
+| Role | Token | Font | Use |
+| --- | --- | --- | --- |
+| Headline serif | `--font-title` | **Newsreader** (400, 700, italics) | The name on the home page, page and post titles, section heads, headings inside posts, entry titles, standfirsts, pull quotes |
+| Text serif | `--font-text` | **Source Serif 4** (400, 700, italics) | Reading text: the About story, post bodies, item pages |
+| Label sans | `--font-ui` | **Libre Franklin** (400, 500, 700) | Navigation, eyebrows, dates, bylines, tags, buttons, tables, charts, captions, descriptions in dense lists, the footer |
+
+Fallbacks: `Georgia, "Times New Roman", serif` for the two serifs; `"Helvetica Neue", Helvetica, Arial, sans-serif` for the sans.
 
 Load from Google Fonts:
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400;1,8..60,700&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 ```
 
 **Scale**
 
-| Element | Size | Weight | Tracking | Line height |
+| Element | Font | Size | Weight | Notes |
 | --- | --- | --- | --- | --- |
-| h1 (Merriweather; page titles) | `clamp(2.6rem, 8vw, 5.5rem)` | 400 | `-0.02em` | 1.1 |
-| h1 (Merriweather; item and collection titles) | `clamp(2.1rem, 6vw, 3.8rem)` | 400 | `-0.02em` | 1.12 |
-| h2 (Lato) | `clamp(1.9rem, 5vw, 2.7rem)` | 400 | `-0.02em` | default |
-| h3 (Lato; card) | `1.3rem` | 700 | `-0.02em` | default |
-| h3 (Lato; timeline) | `1.2rem` | 700 | `-0.02em` | default |
-| Lead paragraph | `clamp(1.15rem, 2.8vw, 1.6rem)` | 400, `--muted` | | 1.45 |
-| Body | `1.0625rem` | 400 | | 1.7 |
-| Card body | `0.98rem` | 400, `--muted` | | 1.7 |
-| Label (eyebrow, tag, date) | `0.75rem` to `0.85rem` | 700 | `+0.08em` to `+0.1em`, UPPERCASE | |
+| The name on the home page; the blog's front-page heading | Title | `clamp(2.6rem, 7vw, 4.25rem)`; on the blog `clamp(2.75rem, 6vw, 4.5rem)` | 700 | Line height 1 to 1.02, tracking `-0.015em` |
+| Page title (h1) | Title | `clamp(2rem, 5vw, 2.75rem)` | 700 | Line height 1.12. Post titles are italic |
+| Standfirst (`.subtitle`) | Title | `1.3rem`, up to `1.4rem` under the name | 400 | `--text-soft`, line height 1.35 |
+| Section head (h2) | Title | `1.6rem` | 700 | Under a 2px rule |
+| Entry title (h3) | Title | `1.1rem` to `1.4rem` | 700 | Line height 1.2 to 1.25 |
+| Reading text | Text | `1.125rem` on the main site; `1.25rem` in posts | 400 | Line height 1.55 |
+| Body default | Text | `1.0625rem` | 400 | Line height 1.5 |
+| Dense description | Sans | `0.82rem` to `0.88rem` | 400 | `--text-soft`, line height 1.4 to 1.45 |
+| Eyebrow, kicker, kind label | Sans | `0.68rem` to `0.75rem` | 700 | UPPERCASE, tracking `+0.06em` |
+| Meta: dates, bylines | Sans | `0.72rem` to `0.75rem` | 500 | `--muted` |
+| Navigation link | Sans | `0.8125rem` | 500; 700 when current | |
 
 **Rules**
 
-- Titles (h1) are regular-weight Merriweather with slight negative tracking. Merriweather is large for its size, so keep titles smaller than a lighter serif would need. Do not bold them.
-- Every other heading is Lato: 400 for large section headings (h2), 700 for small ones (h3 to h6), labels, and buttons.
-- Small caps-style labels are always uppercase with wide tracking. Never use them for sentences.
-- One serif (Merriweather, for titles and h1), one sans (Lato, for everything else). Do not add a third family. Neither Merriweather nor Lato has a 500 or 600 weight: use 400 or 700. Exception: a page with math may set the math itself in a math font (the equation workbench uses STIX Two Text).
-- Section headings carry a small number (`01`, `02`) in `--accent-blue`, set at `0.9rem`, `vertical-align: super`.
+- Headings are bold Newsreader with slight negative tracking. Italic is for post titles and for the titles of works.
+- Uppercase is for labels of one to four words. Never set a sentence in uppercase. Type the label in normal case and let CSS change it.
+- Numbers in tables, charts, dates and the timeline use lining, tabular figures (`font-variant-numeric: tabular-nums lining-nums`).
+- A drop cap (Newsreader 700, about 3.4em, floated left) may open the first paragraph of a story. One per page.
+- No section numbers on the main site. In posts, section numbers are a setting.
+- Three families only. Do not add a fourth. Monospace is for code.
 
 ---
 
 ## 4. Layout and spacing
 
-- **Container:** `width: min(100% - 2rem, 62rem); margin-inline: auto`. That gives a 16px gutter on phones and a 992px max width.
-- **Section rhythm:** `padding: 5rem 0` per section. Hero gets `min-height: 82vh` and extra bottom padding.
-- **Grids:** `repeat(auto-fit, minmax(17rem, 1fr))` for cards; `minmax(15rem, 1fr)` for compact tiles. Gap `1.25rem` (cards) or `1rem` (tiles).
-- **Two-column splits** (hero, about) use `1.3fr / 1fr` and `1.4fr / 1fr`, collapsing to one column below `48rem` (hero) and `40rem` (about).
-- **Radii:** cards `1.2rem`, tiles and link rows `1rem`, pills `999px`, portrait frame `999px` top and `1.4rem` bottom.
-- **Sticky header** with a gradient-and-blur fade so content slides under it without a hard edge.
+- **Container:** `width: min(100% - 2.5rem, 72rem); margin-inline: auto`. The blog's front page uses 76rem.
+- **Reading column:** about `38rem` to `40rem` for long text. Legal pages use a 44rem page.
+- **Columns:** a grid with a gap of `2rem` to `2.5rem` and a 1px `--border` line in the middle of each gap. The home page of the main site has three columns in the ratio 5 : 4 : 3 (story, expertise, rail).
+- **Vertical rhythm:** a page head has `1.5rem` above it and about `1.1rem` below. A section head has `1.75rem` above it and `0.9rem` below. Items in a list have `0.65rem` to `0.9rem` of padding and a hairline between them. Do not use `min-height` to fill the screen.
+- **Radii:** `3px` on buttons, tags and inputs; `2px` on focus outlines; `50%` on round marks. Images, columns and blocks have square corners.
+- **Header:** not sticky. It scrolls with the page.
+- **Breakpoints (main site):** below `62rem` the rail moves under the first two columns and lists go from three columns to two. Below `42rem` everything is one column, the navigation wraps under the wordmark, and the timeline becomes a list under each year. The blog uses 1040px for margin layouts and 600px to 640px for one column.
+- **No horizontal scroll** at 375px. Wide tables scroll inside their own block.
 
 ---
 
 ## 5. Components
 
-### Glass card
-`background: var(--card-fill); border: 1px solid var(--border); box-shadow: var(--shadow-1); backdrop-filter: blur(10px); border-radius: 1.2rem; padding: 1.6rem;`
-Anatomy: uppercase **tag** (`--accent-pink`), Lato **h3**, muted **paragraph**, optional **more** link with an arrow. Linked cards lift into a 1px `--accent-blue` ring plus `--shadow-2` on hover and tilt up to 8 degrees toward the cursor. A "coming soon" card uses a dashed border, a transparent fill, and no shadow. Tiles, education cards, link rows, sidebar blocks, and the citation box use the same fill and resting shadow.
+### Header and navigation
+A 4px `--trans-stripe` at the top of the page. Under it one row: the wordmark at the left (1.45rem tall; on the blog, followed by the label "Blog" after a thin divider) and the navigation at the right. The row ends with a 2px `--fg` rule.
 
-Featured items may carry a 1px gradient hairline (`--grad` at 35% opacity). The site uses none today.
+The navigation is the same on the two sites, in this order: **Home** (the main site), **Blog** (the blog's front page), **Archive** (the blog's archive), **Papers & Projects** (`/items/` on the main site). Links are Libre Franklin 500 in `--fg`, with an underline on hover. The link for the part of the site that the reader is in has `aria-current`, weight 700 and a 2px `--trans-fade` underline. When you add or rename a link, change the two sites together.
 
-### Pill (chip)
-Rounded 999px, 1px border, `--card` fill, `--muted` text, `0.9rem`. Hover: text to `--fg`, border to `--accent-blue`, lift 2px.
+### Footer
+A 1px `--fg` rule, then one row in the sans at `0.8rem` in `--muted`: the copyright line at the left, small links at the right. No disclaimer text.
+
+### Labels
+- **Eyebrow** (`.eyebrow`): pink, uppercase, over a headline. One per head.
+- **Kicker** (`.kicker`): black, uppercase, over a 1px `--fg` rule. It opens a column or a small block ("About", "Areas of expertise", "Elsewhere").
+- **Meta** (`.meta`): grey, normal case: dates, bylines, reading time.
+- **Kind label**: pink, uppercase, `0.68rem` to `0.72rem`: Paper, Project, Education, Presentation.
+- **Badge**: a small outlined note beside a kind label, such as "AI-assisted".
+
+### Section head
+A 2px `--fg` rule, then an h2 at the left and, when there is one, a small uppercase link or button at the right ("See all 6", "Show details").
+
+### Tags and tool tags
+Outlined, `1px solid --rule`, radius 3px, sans `0.7rem` to `0.75rem`, `--text-soft`. Tags that are links turn `--fg` with a `--fg` border on hover. On the home page, the tools of an area of expertise are tags under its description.
 
 ### Buttons
-Pill-shaped, `0.8rem 1.5rem`, weight 600. Hover lifts 2px.
+Rectangles with a 1px `--fg` border and radius 3px. Sans 700, `0.72rem` to `0.75rem`, uppercase, tracking `+0.05em`. Secondary: white with `--fg` text; hover fill `--card-fill`. Primary: `--fg` with white text; hover `#333`. A row has one primary button at most. Filters are plain text buttons; the active one has the `--trans-fade` underline.
 
-- **Primary** (`.btn.primary`, `.plink.primary`): `--grad` fill and Ink `#0a0e13` text in both themes, plus the depth recipe (`--btn-depth`) so it reads as a button, not a flat chip:
-  ```css
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35),   /* top highlight */
-              inset 0 -1px 0 rgba(0,0,0,0.25);        /* bottom edge */
-  ```
-  On hover, add `--shadow-2` (blue glow). No more than three depth effects on one element.
-- **Secondary:** a glass pill (`--card` fill, `--border`).
+### Further information link
+A link block with a 1px `--fg` border and a 4px `--trans-pink` left edge: a pink label ("Further information"), a title in Newsreader 700, and one grey line that says where the link goes. Use it once on a page, for the one place the reader should go next.
 
-### Link row
-Full-width glass row: bold label, muted value, `--accent-blue` arrow. On hover, slides 6px right with a faint blue wash (`rgba(165,197,226,0.07)`).
+### Lists and entries
+- **Brief** (home page, Papers & Projects): kind label, title, a description cut to two lines. Three columns with hairlines between them. No images.
+- **List row** (`/items/`): a small 3:2 image at the left (9.5rem wide; a pale blue-to-pink placeholder with the first letter when there is no image), then kind label with the year, title, description, and text links.
+- **Post card** (blog): a 1px `--fg` rule on top, an optional 3:2 image, meta, title, subtitle, excerpt, tags. The whole card is the link.
+- **Fact list** (Elsewhere): one row per link, the name in bold at the left and the value in grey at the right, hairlines between rows.
+- **Expertise list**: a title in Newsreader, one description line in the sans, then tool tags; hairlines between items.
 
-### Timeline
-A 1px vertical hairline with an `--accent-blue` dot per entry (`9px`, ringed by the background color and a blue glow). Each entry: `--accent-pink` uppercase date, serif title, `--accent-blue` organization line, muted description capped at `40rem`.
+### Timeline (home page)
+One timeline for everything with a date. Three columns: experience at the left (text aligned right), the year in the middle, education and presentations at the right. The middle column carries a 1px `--fg` line; each year sits on it in Newsreader 700 with a small `--trans-fade` mark under it. An entry is a date line in the sans, a title in Newsreader, and the organization in `--accent-blue`. An entry with a description has a small round plus mark after its title; a click on the title opens the description. A "Show details" button in the section head opens or closes them all. Entries of the same year are separated by a dotted `--rule` line; years by a hairline. On a phone the year comes first and its entries follow in one column. The data is in `_data/timeline.yml`.
 
 ### Portrait
-Arch-shaped frame (`border-radius: 999px 999px 1.4rem 1.4rem`, `aspect-ratio: 4/5`) with a 0.5rem gradient border (blue to pink, `linear-gradient(160deg, rgba(165,197,226,0.7), rgba(255,255,255,0.04) 45%, rgba(227,183,195,0.5))`) and a soft blue glow beneath. On light, the middle stop uses `rgba(21,24,29,0.04)`. The photo inside is `object-fit: cover` with `object-position: 50% 28%` so the face stays framed, plus a faint inner highlight and bottom shade. A serif name and uppercase subtitle sit beneath as a caption. Serve responsive sizes with `<picture>` and `srcset` (480, 800, 1200 wide), set `width` and `height`, and use `fetchpriority="high"` for a hero image. Write real alt text that describes the person and setting.
+A square photograph with square corners (`aspect-ratio: 1`, `object-fit: cover`, `object-position: 50% 28%`), with a one-line caption in the sans under it: the name in bold, then the credentials in grey. Serve responsive sizes with `srcset` (480, 800, 1200 wide), set `width` and `height`, and use `fetchpriority="high"` when it is at the top of the page. Write real alt text that describes the person and the setting.
 
-### Collection components
-The Papers & Projects collection adds these components. All use the same tokens.
+### Articles (blog)
+A flat page with a reading column of 38rem and wider pieces where a post asks for them. Block quotes have a 2px `--fg` left rule. Tables are in the sans with a black rule under the head and hairlines between rows. Code blocks sit between a black top rule and a hairline. Footnotes are numbered endnotes under a 1px `--fg` rule. Asides, margin notes, figures and the other post features are described in `AUTHORING.md` in the blog repository.
 
-- **Item card:** a glass card with a 16:10 media area on top (thumbnail, or a blue-and-pink placeholder with the first letter of the title in Merriweather), a "Project" or "Paper" chip over the image, the tag and AI-assisted badge, a serif title, and pill links. "View item" is always the primary pill.
-- **Filter pills:** pill buttons with a count. The active pill is solid `--wm-blue` with Ink text.
-- **Item page:** breadcrumb, label row, a large Merriweather title, the lead paragraph, and buttons (the first link is the gradient primary button). Below: a carousel or a single framed image, the Markdown body with a sticky sidebar (Files, Tags, Collection), the Dublin Core table, and a citation box.
-- **Carousel:** a scroll-snap track with round glass arrow buttons and pill dots (the active dot widens and turns `--accent-blue`). Captions sit in a dark glass label at the bottom left.
-- **Dublin Core table:** two columns. Uppercase muted labels on the left, values on the right, hairlines between rows. Links in `--accent-blue`.
-
-### Theme toggle
-A pill at the end of the header nav: an inline SVG icon (sun or moon) and the name of the theme it switches to ("Light" or "Dark"). Its name is the visible label, so screen readers announce the action ("Light, button"); it has no pressed state. It uses the standard focus ring. It is never icon-only. On phones the nav wraps and the toggle sits on a second row. The button stays `hidden` until `script.js` runs, because it cannot work without JavaScript; without it, the site follows the system setting.
+### Figures and charts (blog)
+A chart or table starts with a 1px `--fg` rule and a bold title line in the sans (the figure number in grey, then the title). Notes and sources follow in small grey sans text. Charts are HTML with a data table under them that the reader can open. One series: `--fig-blue`, with the highlighted mark in `--fig-pink`. More than one series: `--series-1` to `--series-6` in order. In a line chart, the line nearest the pointer shows in its series color with the value of its nearest point, and a click makes it the focus line.
 
 ### Icons
-Inline SVG sprite (`<symbol>` plus `<use>`), 1.6px round-capped strokes, sized `1em` and colored with `currentColor`. Do not use Unicode arrows or emoji, which can render as colored emoji on some platforms.
+Inline SVG sprite (`<symbol>` plus `<use>`), 1.6px round-capped strokes, sized `1em` and colored with `currentColor`. Do not use emoji. Arrows are icons from the sprite.
 
 ---
 
-## 6. Background and ambient effects
+## 6. Decoration
 
-**Aurora:** three fixed, heavily blurred circles behind everything.
+There is no background art. The page is white.
 
-```css
-.blob { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
-        filter: blur(90px); opacity: 0.38; animation: drift 24s ease-in-out infinite alternate; }
-@keyframes drift { to { transform: translate(12vmax, 8vmax) scale(1.2) rotate(30deg); } }
-```
+The only decoration is the trans flag's colors as thin lines:
 
-Place one deep dusty blue `#4a6f94` top-left, one deep dusty pink `#9a5d73` bottom-right (opacity about `0.32`), and one smaller indigo `#3b4a9e` mid-page (opacity about `0.2`). Stagger the durations (24s, 30s, 36s) and delays so they never sync. On the light theme, halve every blob's opacity.
+- the 4px stripe over the header, on every page;
+- the 2px fade under the current page in the navigation and under the active filter;
+- the reading progress bar on posts (3px, fixed to the top of the window);
+- the small fade under each year of the timeline;
+- the 4px pink left edge of the "Further information" link.
 
-**Spotlight:** a fixed radial gradient (`520px`, `rgba(255,255,255,0.07)` on dark, `rgba(10,14,19,0.05)` on light) that follows the cursor via `--mx` and `--my`. Keep it subtle: it should read as a faint sheen, not a flashlight.
+Do not add more. A new use needs a reason that one of these does not cover.
 
 ---
 
@@ -211,27 +225,23 @@ Place one deep dusty blue `#4a6f94` top-left, one deep dusty pink `#9a5d73` bott
 
 | Effect | Spec |
 | --- | --- |
-| Scroll reveal | Fade and rise `28px` over `0.8s`; trigger with `IntersectionObserver` at `threshold 0.15`; stagger by `(index % 4) * 90ms` |
-| Hover lift | `translateY(-2px)`, `0.2s` |
-| Card tilt | Up to `8deg` on `rotateX/rotateY` with `perspective(900px)`, `0.15s ease-out`, resets on leave |
-| Portrait parallax | Up to `5px` shift following the cursor |
-| Header mark handoff | As the page scrolls, the header wordmark moves and scales in proportion from the hero mark's position to the header. Colors and shape never change |
-| Rotating word | Fade and drop `0.4em` over `0.35s`, change every `2.6s` |
-| Scroll hint | `8px` bob over `2s` |
+| Link and button hover | A change of color, underline or fill. No movement |
+| Chart line under the pointer | Stroke color and width change over `0.12s` |
+| Reading progress bar | Follows the scroll position |
+| Details (timeline entry, data table, reveal) | Open and close at once |
 
-Never animate the wordmark's colors or gradient. There is no shimmer.
+There is no scroll reveal, no parallax, no tilt, no rotating text and no animated background. Never animate the wordmark.
 
-**Required:** wrap pointer-driven effects in a `prefers-reduced-motion` check in JS, and add this CSS so content is never left hidden:
+**Required:** honor `prefers-reduced-motion`:
 
 ```css
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; }
 }
 ```
 
-Only hide `.reveal` elements when the `js` class is present on `<html>`, so the page still works without JavaScript.
+Content is never hidden until a script runs. A page must be complete and readable without JavaScript; scripts only add filters, search, the "Show details" button and chart behavior.
 
 ---
 
@@ -247,48 +257,44 @@ Only hide `.reveal` elements when the `js` class is present on `<html>`, so the 
 
 ## 9. Starting a new page
 
-1. Copy the `:root` tokens, the font links, and the aurora and spotlight markup:
-
-   ```html
-   <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-   <div class="spotlight" aria-hidden="true"></div>
-   ```
-
-2. Use the container, sticky header, and `section { padding: 5rem 0 }` rhythm.
-3. Build content from the components above. Add the `reveal` class to anything that should animate in, and `tilt` to linked cards.
-4. Include `script.js` for reveal, spotlight, tilt, and the reduced-motion handling. Drop the parts you do not use (parallax, rotator).
-5. Check at 375px and at desktop width, with reduced motion on, and with keyboard focus (the indigo focus ring must stay visible).
+1. On the main site, use `layout: default`. It loads the fonts, `paper.css`, the header, the footer and `paper.js`. On the blog, extend `blog.layout`.
+2. Put the content in a `.container`. Open the page with an eyebrow, an h1 and, if it helps, a standfirst (`.subtitle`).
+3. Build the content from the components above. Open each section with a section head or a kicker. Separate items with hairlines, not boxes.
+4. Use columns for short parallel content. Keep long text in a reading column.
+5. Check at 375px and at desktop width, with reduced motion on, without JavaScript, and with keyboard focus (the indigo focus outline must stay visible).
 
 ### Checklist
 
-- [ ] Background `#0a0e13`, text `#f3f1ec`, blue and pink accents from tokens, no retired colors
-- [ ] Merriweather for titles and h1, Lato for everything else, no third font
-- [ ] No emoji or Unicode arrows; icons are inline SVG
-- [ ] No gradient text; the name is the SVG wordmark
-- [ ] Both themes checked, and the pastels are never text on light
-- [ ] Every animation disabled under `prefers-reduced-motion`
-- [ ] Images have `width`, `height`, `alt`, and responsive `srcset` where large
-- [ ] Layout has no horizontal scroll at 375px
-- [ ] Muted text still meets AA contrast
+- [ ] White page, text in `--fg`, `--text-soft` or `--muted`, links in `--accent-blue`
+- [ ] Newsreader for titles, Source Serif 4 for reading, Libre Franklin for labels; no fourth font
+- [ ] Rules and hairlines in place of cards; no shadows, glow, gradients as fills or pill shapes
+- [ ] The shared header with its four links, and the current page marked with `aria-current`
+- [ ] Trans colors only as the thin lines in section 6; never as text
+- [ ] No emoji; icons are inline SVG
+- [ ] No section numbers and no hero that fills the screen
+- [ ] Images have `width`, `height` and `alt`, and `srcset` where large
+- [ ] No horizontal scroll at 375px
+- [ ] Text contrast at 4.5:1 or more; chart marks at 3:1 or more
+- [ ] Complete without JavaScript; motion off under `prefers-reduced-motion`
 
 ---
 
 ## 10. Wordmark
 
-The mark is "bri." in outlined serif letters with a blue-to-pink gradient and a separate period. It is artwork, not text: never set it from the font.
+The mark is "bri." in outlined serif letters with a blue-to-pink gradient and a separate period. It is artwork, not text: never set it from a font.
 
-**Files** (in `images/`)
+**Files** (in `images/` on the main site)
 
 | File | Use |
 | --- | --- |
-| `bri-wordmark.svg` | Primary. Dark backgrounds. Gradient letters, Wordmark White period |
-| `bri-wordmark-light.svg` | Light backgrounds. Same letters, Ink period |
-| `bri-wordmark-mono.svg` | One color (`currentColor`). Favicons, footers, one-ink print, or any surface where the gradient cannot show. Off-white on dark, Ink on light |
-| `favicon.svg`, `apple-touch-icon.png` | The mono "b." on an Ink tile. Used in both themes |
+| `bri-wordmark-light.svg` | Light backgrounds. Gradient letters, Ink period. This is the variant the sites show |
+| `bri-wordmark.svg` | Dark backgrounds. Gradient letters, Wordmark White period (`#e6e6ec`) |
+| `bri-wordmark-mono.svg` | One color (`currentColor`). Favicons, footers, one-ink print, or any surface where the gradient cannot show |
+| `favicon.svg`, `apple-touch-icon.png` | The mono "b." on an Ink tile |
 
-On the site, `_includes/wordmark.html` places the primary mark inline. Its period takes `--wm-period`, so the one include gives the primary variant on dark and the light variant on light. Pass a unique `id` for each use on a page.
+On the main site, `_includes/wordmark.html` places the mark inline. On the blog, `resources/views/blog/partials/wordmark.blade.php` does the same. The period takes `--wm-period` (`#0a0e13`), which gives the light variant on the white page. Pass a unique `id` for each use on a page.
 
-**Where it appears:** the header (once, `1.35rem` tall) and the hero (once per page, `clamp(3.5rem, 12vw, 7.5rem)` tall). Everywhere else, write the name as text.
+**Where it appears:** the header, once, 1.45rem tall. Everywhere else, write the name as text. The headline of the home page is the name in Newsreader, not the mark.
 
 **Clear space:** keep a margin on every side at least as wide as the period (about one fifth of the mark's height). Nothing sits inside it.
 
@@ -299,22 +305,24 @@ On the site, `_includes/wordmark.html` places the primary mark inline. Its perio
 - Re-type the mark in any font.
 - Change the gradient's colors, direction, or stops, or apply it to some letters only.
 - Give the period the gradient, or color the letters flat while the period stays colored (that is the mono version).
-- Add a stroke, shadow, glow, bevel, or other effect to the mark. Ambient light may sit behind it, never on it.
+- Add a stroke, shadow, glow, bevel, or other effect to the mark.
 - Rotate, skew, or stretch it. Scale it in proportion only.
 - Put it on a busy image without a dark or light scrim.
-- Attach a surname, capital letter, or tagline to it.
-- Animate its colors or gradient.
+- Attach a surname, capital letter, or tagline to it. (The blog's "Blog" label is a separate link after a divider, outside the clear space.)
+- Animate it.
 
 **Accessibility**
 
-- Inline marks are `aria-hidden="true"` when the surrounding element carries the label. The header link uses `aria-label="Brianna Imm, home"`; the hero heading uses `aria-label="Brianna Imm"`.
+- Inline marks are `aria-hidden="true"` when the surrounding link carries the label. The header link on the main site uses `aria-label="Brianna Imm, home"`.
 - As an `<img>`, use `alt="bri."`, or `alt="Brianna Imm, home"` when it links home.
-- On light backgrounds the pastel letters are decorative contrast only. The name must also appear as live text on the page (the portrait caption does this on the home page).
+- On a white page the pastel letters are decorative contrast only. The name must also appear as live text on the page. The home page headline does this.
 
 ---
 
 ## 11. Known loose ends
 
-- Google Fonts is loaded from a third party. For stricter privacy, self-host the two families.
-- Media wells (thumbnails, carousel, PDF preview) stay dark in both themes because they frame screenshots.
-- The dark `--text-soft` value `#d6d2e4` has a slight violet cast left over from the earlier palette. A warmer neutral such as `#d9d6cf` would match the rest.
+- Google Fonts is loaded from a third party. For stricter privacy, self-host the three families.
+- The two sites define the same tokens in separate stylesheets. Nothing checks that they agree.
+- On the blog, the accents and fonts can be changed in Site settings, but `--fig-blue`, `--fig-pink` and the series colors are fixed.
+- `/personal-styling/` and the stand-alone tools still use the earlier dark design.
+- The image placeholder on `/items/` is a pale blue-to-pink tint (`#e3f4fc` to `#fdeef1`). It is the one gradient fill on the site.
