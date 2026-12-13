@@ -1,180 +1,117 @@
 ---
 layout: default
+body_class: page-home
 ---
-    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow reveal">Law library professional</p>
-        <h1 class="hero-logo reveal" aria-label="Brianna Imm">{% include wordmark.html id="wm-hero" label="false" %}</h1>
-        <p class="lead reveal">
-          A law librarian in training. I combine a J.D. with reference-service leadership and technical skill, with a focus on
-          <span class="rotator" aria-live="off"><span class="rotator-word">legal research</span></span>.
-        </p>
-        <div class="cta reveal">
-          <a class="btn primary" href="#experience">See my experience</a>
-          <a class="btn" href="https://github.com/briannarimm" rel="me">GitHub <svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-        </div>
-      </div>
-      <figure class="portrait reveal">
-        <div class="frame">
-          <picture>
-            <source type="image/jpeg" sizes="(max-width: 48rem) 70vw, 380px"
-              srcset="images/headshot-480.jpg 480w, images/headshot-800.jpg 800w, images/headshot-1200.jpg 1200w">
-            <img src="images/headshot-800.jpg" width="800" height="800" fetchpriority="high" decoding="async"
-              alt="Brianna Imm smiling, with shoulder-length dark hair and glasses, wearing a green top beneath a brick colonnade">
-          </picture>
-        </div>
-        <figcaption><b>Brianna R. Imm</b><span>J.D. &middot; MLIS candidate</span></figcaption>
-      </figure>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to About"><svg class="ico" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-    </section>
+{%- comment -%}
+  The home page, set like a newspaper profile: a headline and a standfirst, the story beside a
+  rail of facts, one timeline for everything with a date, and a short list of recent work.
+  Data: _data/expertise.yml, _data/elsewhere.yml, _data/timeline.yml, and the _items/ collection.
+{%- endcomment -%}
+    <article class="profile container">
+      <header class="profile-head">
+        <p class="eyebrow">Introduction</p>
+        <h1>Brianna R. Imm</h1>
+        <p class="subtitle">A law librarian in training. I combine a J.D. with reference-service leadership and technical skill, with a focus on legal research, reference services, instructional design, and legal informatics.</p>
+        <p class="meta profile-byline">J.D. &middot; MLIS candidate &middot; University of Missouri School of Law Library &middot; Columbia, Mo.</p>
+      </header>
 
-    <section id="about" class="reveal">
-      <h2><span class="num">01</span> About</h2>
-      <div class="about-grid">
-        <div>
-          <p>
-            I am a Graduate Professional Assistant at the University of Missouri
-            School of Law Library. I earned my J.D. in 2026 and am pursuing a
-            Master of Library and Information Science, expected in May 2028. I lead
-            a team of six reference assistants and support pro se patrons, students,
-            faculty, and practicing attorneys with their research.
-          </p>
-          <p>
-            My background combines library science, substantive legal knowledge, and
-            technical workflow skills. I have clerked in civil litigation, worked as a
-            summer associate, and served as an editor of the <em>Journal of Dispute
-            Resolution</em>. My undergraduate degree is in religious studies.
-          </p>
-        </div>
-        <ul class="chips" aria-label="Research tools">
-          <li>Westlaw CoCounsel</li>
-          <li>Lexis+ AI</li>
-          <li>Bloomberg Law</li>
-          <li>HeinOnline</li>
-          <li>CourtListener API</li>
-          <li>LegiScan API</li>
-          <li>LibGuides</li>
-          <li>Python</li>
-        </ul>
-      </div>
-
-      <h3 class="sub">Areas of expertise</h3>
-      <div class="tiles">
-        <div>
-          <b>Reference &amp; research services</b>
-          <span>Reference desk leadership, inquiry triage, and research support with Westlaw, Lexis+ AI, Bloomberg Law, HeinOnline, and print collections.</span>
-        </div>
-        <div>
-          <b>Instructional design &amp; curation</b>
-          <span>Research guides, faculty scholarship displays, and support for the first-year legal writing curriculum.</span>
-        </div>
-        <div>
-          <b>Legal research &amp; analytics</b>
-          <span>Statutory, regulatory, and case law research; citation verification; academic vetting; and legislative tracking through APIs.</span>
-        </div>
-        <div>
-          <b>Legal informatics &amp; technology</b>
-          <span>Python (pandas, machine learning, OpenAI and Anthropic APIs), HTML/CSS, JavaScript, AWS, and Google Cloud.</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2 class="reveal"><span class="num">02</span> Experience</h2>
-      <ol class="timeline">
-        <li class="reveal">
-          <span class="when">Aug 2026 &ndash; present</span>
-          <h3>Graduate Professional Assistant</h3>
-          <p class="org">University of Missouri School of Law Library &middot; Columbia, MO</p>
-          <p>Lead and train six reference assistants in desk procedures, inquiry triage, and advanced research support. Assist pro se patrons, students, faculty, and attorneys with Westlaw Public, digital databases, and print resources. Developed and published an Employment &amp; Labor Law LibGuide for self-represented litigants, practitioners, and scholars. Curate displays of faculty publications and institutional scholarship.</p>
-        </li>
-        <li class="reveal">
-          <span class="when">Sep 2025 &ndash; May 2026</span>
-          <h3>Research Assistant to Associate Dean Erika Lietzan</h3>
-          <p class="org">University of Missouri School of Law &middot; Columbia, MO</p>
-          <p>Researched and vetted prospective senior faculty candidates at peer institutions by evaluating publication records, citation metrics, and scholarly profiles. Compiled the findings in Excel for the Faculty Appointments Committee.</p>
-        </li>
-        <li class="reveal">
-          <span class="when">Feb 2025 &ndash; Sep 2025</span>
-          <h3>Law Clerk</h3>
-          <p class="org">TGH Litigation &middot; Columbia, MO</p>
-          <p>Drafted oppositions to motions to dismiss and legal memoranda in civil litigation, and reviewed documents and facts in employment discrimination and whistleblower retaliation matters.</p>
-        </li>
-        <li class="reveal">
-          <span class="when">Jul 2024 &ndash; Dec 2024</span>
-          <h3>Teaching &amp; Research Assistant to Professor Renee Henson</h3>
-          <p class="org">University of Missouri School of Law &middot; Columbia, MO</p>
-          <p>Verified citations and sources for <em>Government-Backed Insurance for Artificial Intelligence Technologies</em>, 41 Ga. St. U. L. Rev. 559 (2025). Supported the 1L Lawyering course by managing records, holding office hours, and drafting study materials.</p>
-        </li>
-        <li class="reveal">
-          <span class="when">May 2024 &ndash; Jul 2024</span>
-          <h3>Summer Associate</h3>
-          <p class="org">Spencer Fane LLP &middot; Springfield, MO</p>
-          <p>Drafted client memoranda on grant administrative appeals and banking compliance, plus bankruptcy, estate planning, and probate documents.</p>
-        </li>
-      </ol>
-
-      <div class="edu reveal">
-        <h3>Education</h3>
-        <div class="edu-grid">
-          <div>
-            <b>Master of Library and Information Science</b>
-            <span>University of Missouri School of Information Science and Learning Technologies &middot; expected May 2028</span>
+      <div class="profile-grid">
+        <section class="profile-story" id="about" aria-labelledby="about-h">
+          <h2 id="about-h" class="kicker">About</h2>
+          <div class="story">
+            <p>
+              I am a Graduate Professional Assistant at the University of Missouri
+              School of Law Library. I earned my J.D. in 2026 and am pursuing a
+              Master of Library and Information Science, expected in May 2028. I lead
+              a team of six reference assistants and support pro se patrons, students,
+              faculty, and practicing attorneys with their research.
+            </p>
+            <p>
+              My background combines library science, substantive legal knowledge, and
+              technical workflow skills. I have clerked in civil litigation, worked as a
+              summer associate, and served as an editor of the <em>Journal of Dispute
+              Resolution</em>. My undergraduate degree is in religious studies.
+            </p>
           </div>
-          <div>
-            <b>Juris Doctor</b>
-            <span>University of Missouri School of Law &middot; May 2026</span>
-            <small>CALI Excellence for the Future Awards in Federal Courts and FDA Law &amp; Policy; William Howard Award for Federal Courts; Associate Managing Editor, <em>Journal of Dispute Resolution</em>; Secretary, OUTLaw</small>
-          </div>
-          <div>
-            <b>B.A. in Religious Studies, cum laude</b>
-            <span>University of Missouri &middot; May 2023</span>
-            <small>Hesburgh Scholarship; Outstanding Undergraduate Student in Religious Studies</small>
-          </div>
+          <a class="further" href="https://blog.briannaimm.com/posts/who-am-i">
+            <span class="further-label">Further information</span>
+            <span class="further-title">Who am I? Why should you care?</span>
+            <span class="further-note">An introduction to me, on the blog <svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg></span>
+          </a>
+        </section>
+
+        <section class="profile-expertise" aria-labelledby="expertise-h">
+          <h2 id="expertise-h" class="kicker">Areas of expertise</h2>
+          <ul class="expertise">
+            {%- for area in site.data.expertise %}
+            <li>
+              <b>{{ area.title | escape }}</b>
+              {%- if area.text %}<span>{{ area.text | escape }}</span>{% endif %}
+              <span class="tools" aria-label="Tools">{% for tool in area.tools %}<i>{{ tool | escape }}</i>{% endfor %}</span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </section>
+
+        <aside class="profile-rail" id="links" aria-label="Photo and links">
+          <figure class="portrait">
+            <picture>
+              <source type="image/jpeg" sizes="(max-width: 48rem) 60vw, 280px"
+                srcset="images/headshot-480.jpg 480w, images/headshot-800.jpg 800w, images/headshot-1200.jpg 1200w">
+              <img src="images/headshot-800.jpg" width="800" height="800" fetchpriority="high" decoding="async"
+                alt="Brianna Imm smiling, with shoulder-length dark hair and glasses, wearing a green top beneath a brick colonnade">
+            </picture>
+            <figcaption><b>Brianna R. Imm</b> J.D. &middot; MLIS candidate</figcaption>
+          </figure>
+          <h2 class="kicker">Elsewhere</h2>
+          <ul class="elsewhere">
+            {%- for link in site.data.elsewhere %}
+            <li><a href="{{ link.url }}"{% if link.rel %} rel="{{ link.rel }}"{% endif %}><b>{{ link.label }}</b><span>{{ link.value }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </aside>
+      </div>
+
+      <section class="timeline-section" id="experience" aria-labelledby="timeline-h">
+        <div class="section-head">
+          <h2 id="timeline-h">Timeline</h2>
+          <button type="button" class="more tl-toggle" data-timeline-toggle aria-pressed="false" hidden>Show details</button>
         </div>
-      </div>
+        <div class="tl-heads" aria-hidden="true"><span>Experience</span><span></span><span>Education &amp; presentations</span></div>
+        {%- assign years = site.data.timeline | map: "year" | uniq | sort | reverse %}
+        <ol class="tl">
+          {%- for year in years %}
+          {%- assign in_year = site.data.timeline | where: "year", year %}
+          {%- assign work = in_year | where: "side", "work" %}
+          {%- assign study = in_year | where: "side", "study" %}
+          <li class="tl-row">
+            <div class="tl-side tl-work">
+              {%- for e in work %}
+              {% include timeline-entry.html entry=e %}
+              {%- endfor %}
+            </div>
+            <div class="tl-year"><span>{{ year }}</span></div>
+            <div class="tl-side tl-study">
+              {%- for e in study %}
+              {% include timeline-entry.html entry=e %}
+              {%- endfor %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+      </section>
 
-      <div class="edu reveal">
-        <h3>Presentations</h3>
-        <ul class="pubs">
-          <li><em>Examining Minority Portrayals in African American News Sites</em>. Co-author. MU Department of Communication Week and MU Undergraduate Research Forum, Columbia, MO, May 2023.</li>
-          <li><em>Falling into the Same Patterns? An Examination of Minority Portrayals in Minority-Focused News Outlets</em>. Co-author. National Communication Association Annual Convention, Seattle, WA and online, November 2020 and November 2021.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="work">
-      <span id="projects" class="anchor" aria-hidden="true"></span>
-      <h2 class="reveal"><span class="num">03</span> Papers &amp; Projects</h2>
-      {%- comment -%} Items with visibility "collection" appear only on /items/. Archived items are not built at all. {%- endcomment -%}
-      {%- assign sorted = site.items | where_exp: "i", "i.visibility != 'collection'" | sort: "date" | reverse %}
-      {%- assign paper_count = sorted | where: "category", "paper" | size %}
-      {%- assign project_count = sorted | where: "category", "project" | size %}
-      <div class="filters reveal" role="group" aria-label="Filter papers and projects">
-        <button type="button" class="filter" data-filter="all" aria-pressed="true">All <span>{{ sorted.size }}</span></button>
-        <button type="button" class="filter" data-filter="paper" aria-pressed="false">Papers <span>{{ paper_count }}</span></button>
-        <button type="button" class="filter" data-filter="project" aria-pressed="false">Projects <span>{{ project_count }}</span></button>
-      </div>
-      <div class="grid" data-collection>
-        {%- for item in sorted limit: 6 %}
-        {% include item-card.html item=item %}
-        {%- endfor %}
-      </div>
-      <p class="empty" hidden>Nothing here yet. Check back soon.</p>
-      <div class="more-row reveal">
-        <a class="btn" href="{{ '/items/' | relative_url }}">Browse the full collection <svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg></a>
-        <p class="note">Items marked AI-assisted were built with Claude Code.</p>
-      </div>
-    </section>
-
-    <section id="links" class="reveal">
-      <h2><span class="num">04</span> Elsewhere</h2>
-      <div class="links">
-        <a href="https://blog.briannaimm.com/" rel="me"><b>Blog</b><span>blog.briannaimm.com</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-        <a href="https://github.com/briannarimm" rel="me"><b>GitHub</b><span>@briannarimm</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-        <a href="https://bsky.app/profile/briannaimm.com" rel="me"><b>Bluesky</b><span>@briannarimm.com</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-        <a href="https://www.linkedin.com/in/briannarimm/" rel="me noopener"><b>LinkedIn</b><span>linkedin.com/in/briannarimm</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-        <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=13627548" rel="me noopener"><b>SSRN</b><span>View my research!</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-        <a href="mailto:briannarimm@gmail.com"><b>Email</b><span>briannarimm@gmail.com</span><i><svg class="ico" aria-hidden="true"><use href="#arrow-up-right"/></svg></i></a>
-      </div>
-    </section>
+      <section class="work-section" id="work" aria-labelledby="work-h">
+        {%- comment -%} Items with visibility "collection" appear only on /items/. Archived items are not built at all. {%- endcomment -%}
+        {%- assign sorted = site.items | where_exp: "i", "i.visibility != 'collection'" | sort: "date" | reverse %}
+        <div class="section-head">
+          <h2 id="work-h">Papers &amp; Projects</h2>
+          <a class="more" href="{{ '/items/' | relative_url }}">See all {{ site.items.size }} <svg class="ico" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+        <div class="brief-grid">
+          {%- for item in sorted limit: 6 %}
+          {% include item-brief.html item=item %}
+          {%- endfor %}
+        </div>
+      </section>
+    </article>

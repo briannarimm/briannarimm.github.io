@@ -3,14 +3,13 @@
 <head>
 {% include head.html %}
 </head>
-<body>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 {% include sprite.html %}
-{% include background.html %}
 {% include header.html %}
   <main id="top">
 {{ content }}
   </main>
 {% include footer.html %}
-  <script src="{{ '/script.js' | relative_url }}"></script>
+  <script src="{{ '/paper.js' | relative_url }}"></script>
 </body>
 </html>

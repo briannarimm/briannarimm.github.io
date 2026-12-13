@@ -1,0 +1,17 @@
+{%- comment -%}
+  One entry of the home page timeline (_data/timeline.yml). An entry with text opens to show it;
+  the "Show details" button over the timeline opens or closes them all.
+{%- endcomment -%}
+{%- assign e = include.entry %}
+<div class="tl-entry">
+  <p class="tl-when">{% if e.kind %}<span class="tl-kind">{{ e.kind }}</span> {% endif %}{{ e.when }}</p>
+  {%- if e.text %}
+  <details>
+    <summary><h3>{{ e.title }}</h3></summary>
+    <p class="tl-text">{{ e.text }}</p>
+  </details>
+  {%- else %}
+  <h3>{{ e.title }}</h3>
+  {%- endif %}
+  <p class="tl-org">{{ e.org }}</p>
+</div>
