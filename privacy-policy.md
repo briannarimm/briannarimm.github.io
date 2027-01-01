@@ -7,7 +7,9 @@ permalink: /privacy-policy/
 
 **briannaimm.com and ReKanban (kanban.briannaimm.com)**
 
-**Effective date:** November 23, 2026
+**Effective date:** January 1, 2027
+
+**Notice of change (January 1, 2027):** Section 2 now explains that your light or dark mode choice is saved in your own browser. Nothing else has changed.
 
 ## 1. Who This Covers and Who Runs It
 
@@ -24,6 +26,7 @@ The [Terms of Service](/tos/) cover governing law and other terms of use.
 - **Third parties contacted when pages load.** Pages load resources from Google Fonts, cdnjs, and jsDelivr. Each of these receives your IP address when your browser requests them.
 - **Election page.** The election page embeds third-party video streams, reads a public Bluesky feed, and calls civicAPI for results. The video hosts may set their own cookies or track viewers. Your layout is saved in your own browser; nothing is sent to me.
 - **Missouri results and Football Manager pages.** These save your preferences in your own browser only.
+- **Light or dark mode.** If you use the light and dark mode button, your choice is saved in your own browser so that other pages can use it. It is not sent to me.
 - **Hosting and delivery.** The Site is hosted on GitHub Pages and delivered through Cloudflare, which acts as its content delivery network. GitHub and Cloudflare handle requests to the Site and receive visitors’ IP addresses.
 - **Cloudflare cookies.** Cloudflare sets its own cookies when you visit the Site and ReKanban. They are used for security and to protect the Services against abuse, and are set by Cloudflare, not by me.
 - **External links.** Links lead to other sites with their own privacy policies.
