@@ -10,6 +10,8 @@
 #   parts        Optional links to sections of a page (shown as small pills).
 #
 # ScholarSync (research.briannaimm.com) is no longer running, so it is not listed.
+# The list is selective: some standalone pages are left out at the site owner's request.
+# Please check with the owner before adding a page that is not here.
 
 pages:
   - title: Home
@@ -47,40 +49,10 @@ apps:
     url: /ml-applications-in-anthropology/
     note: Interactive maps and K-Modes clustering of 141 societies
     xml: true
-  - title: AI Pix Explorer
-    url: /ai-pix-explorer/
-    note: An interactive textbook game about how language models work
-    xml: true
-  - title: CodePix
-    url: /CodePix/
-    note: A visual-novel textbook for Python and machine learning
-    xml: false
   - title: Missouri Election Results
     url: /missouri-results/
     note: Results of the November 3, 2026 general election in Missouri
     xml: true
-  - title: Election Night
-    url: /election/
-    note: A live election-night dashboard
-    xml: false
-
-guides:
-  - title: FM27 guides
-    url: /fm27-guides/
-    note: Football Manager 27 save guides
-    xml: false
-  - title: "Manchester United: an FM27 day-one guide"
-    url: /fm27-guides/manchester-united/
-    note: A long-term rebuild, with a journal
-    xml: false
-  - title: "Fortuna Düsseldorf: an FM27 road-to-glory guide"
-    url: /fm27-guides/fortuna-dusseldorf/
-    note: From the second tier upward
-    xml: false
-  - title: Personal styling
-    url: /personal-styling/
-    note: My hair care routine, with makeup to come
-    xml: false
 
 elsewhere:
   - title: Blog
