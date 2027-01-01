@@ -2,7 +2,7 @@
 
 A reusable spec for the look and feel of briannaimm.com: the main site (`www.briannaimm.com`) and the blog (`blog.briannaimm.com`). Hand this file to a person or to Claude when building another page, and the result should read as part of the same site.
 
-**In one sentence:** a newspaper page: white paper, near-black type, hairline and black rules, a headline serif, a text serif, a small sans for labels, and the trans flag's blue and pink as thin lines of color.
+**In one sentence:** a newspaper page: white paper (or near-black, in dark mode), near-black type, hairline and black rules, a headline serif, a text serif, a small sans for labels, and the trans flag's blue and pink as thin lines of color.
 
 The look follows a newspaper data desk, in the manner of The New York Times' The Upshot. The owner chose it in December 2026. It replaced the earlier dark design.
 
@@ -17,13 +17,13 @@ This document explains the intent so you can apply it to new layouts, not just c
 
 **Changing this document:** change DESIGN.md only on an explicit request from Brianna. An explicit request is enough; no other approval is needed. Keep the copy in the blog repository (`bri-blog/DESIGN.md`) the same as the copy in the main site repository.
 
-**Pages that keep the earlier dark design:** `/personal-styling/` (`layout: classic`, `style.css`, `script.js`) and the stand-alone tools that carry their own styles, for example `/election/`, `/missouri-results/` and `/equation-workbench/`. Do not use that design for a new page. Its description is in the history of this file.
+**Pages that keep the earlier dark design:** `/personal-styling/` (`layout: classic`, `style.css`, `script.js`) and the stand-alone pages that carry their own styles, for example `/election/` and `/fm27-guides/`. Do not use that design for a new page. Its description is in the history of this file.
 
 ---
 
 ## 1. Principles
 
-1. **A newspaper, not an app.** White page, columns, rules, and type. No cards, no gradients as fills, no shadows, no glow, no glass, no pill shapes.
+1. **A newspaper, not an app.** White page (near-black in dark mode), columns, rules, and type. No cards, no gradients as fills, no shadows, no glow, no glass, no pill shapes.
 2. **Rules do the work of boxes.** A 2px black rule opens a page or a section. A 1px black rule opens a column or a small block. A grey hairline separates items and columns. Nothing has a border on all four sides unless it is a control or a call-out link.
 3. **Three type roles.** A headline serif for names, titles and headings. A text serif for reading. A sans only for small labels: navigation, dates, tags, buttons, tables, charts, captions.
 4. **Dense, not crowded.** Use columns before you use length. White space separates groups; it is not decoration. A page with a short story does not need a tall hero.
@@ -35,9 +35,9 @@ This document explains the intent so you can apply it to new layouts, not just c
 
 ## 2. Color
 
-Define everything as CSS custom properties on `:root`. The sites are light only (`color-scheme: light`). There is no dark theme and no theme toggle.
+Define everything as CSS custom properties on `:root`. Never write a color directly in a rule: a color that is not a token does not change with the theme.
 
-### Page
+### Page (light, the default)
 
 | Token | Value | Use | Contrast on white |
 | --- | --- | --- | --- |
@@ -53,8 +53,43 @@ Define everything as CSS custom properties on `:root`. The sites are light only 
 | `--accent-pink` | `#94475f` | Eyebrow labels over a headline; the kind of an entry (Paper, Education) | 6.3:1 |
 | `--c` | `#4a5fc9` | Focus outline only | 5.6:1 |
 | `--wm-period` | `#0a0e13` | The period of the wordmark | |
+| `--on-fg` | `#fff` | Text on a solid `--fg` button | 18.7:1 on `--fg` |
+| `--fg-hover` | `#333` | A solid `--fg` button under the pointer | |
+| `--selection` | `#fbd3dc` | Background of selected text | |
+| `--placeholder` | `linear-gradient(135deg, #e3f4fc, #fdeef1)` | Behind the first letter when an entry has no image | |
 
 On the blog, the two accents and the fonts can be changed in Site settings. The values above are the defaults. The main site has fixed values.
+
+### Dark mode (main site)
+
+A button in the header turns on dark mode. **Light is the default.** A first visit is always light, also when the visitor's system is set to dark. Do not add a `prefers-color-scheme` rule.
+
+- **Switch:** `<html data-theme="dark">`. No attribute, or `data-theme="light"`, is light.
+- **Memory:** `localStorage`, key `theme`, value `light` or `dark`. `_includes/head.html` applies it before the first paint; `paper.js` runs the button and keeps open tabs in step. `/personal-styling/` uses the same key, but follows the system setting until the visitor chooses.
+- **Where the values go:** under `:root[data-theme="dark"]` inside `@media screen`, so that a printed page is always light.
+- **A page with its own colors** (maps, the Equation Workbench) defines both sets in its own stylesheet, in the same way.
+- **Scales reverse.** In a light-to-dark data scale, the strongest step is the darkest on white and the brightest on near-black. Legends must say which.
+
+| Token | Dark value | Contrast on `--bg` |
+| --- | --- | --- |
+| `--bg` | `#121212` | |
+| `--fg` | `#ededeb` | 16.0:1 |
+| `--text-soft` | `#cdcdca` | 11.8:1 |
+| `--muted` | `#a3a3a0` | 7.4:1 |
+| `--border` | `#343434` | |
+| `--rule` | `#5c5c5a` | |
+| `--card-fill` | `#1e1e1d` | |
+| `--code-bg` | `#242423` | |
+| `--accent-blue` | `#8fb8de` | 9.0:1 |
+| `--accent-pink` | `#e39db3` | 8.7:1 |
+| `--c` | `#93a1f2` | 7.7:1 |
+| `--fig-blue` | `#4aa3dd` | 6.8:1 |
+| `--fig-pink` | `#e5709f` | 6.4:1 |
+| `--wm-period` | `#e6e6ec` | 15.1:1 |
+| `--on-fg` | `#121212` | 16.0:1 on `--fg` |
+| `--fg-hover` | `#cdcdca` | |
+| `--selection` | `#6b3044` | |
+| `--placeholder` | `linear-gradient(135deg, #1d3541, #45272f)` | |
 
 ### Trans flag colors
 
@@ -62,10 +97,9 @@ On the blog, the two accents and the fonts can be changed in Site settings. The 
 | --- | --- | --- |
 | `--trans-blue` | `#5bcefa` | Decoration only |
 | `--trans-pink` | `#f5a9b8` | Decoration only |
-| `--trans-stripe` | `linear-gradient(90deg, blue 0 20%, pink 20% 40%, #fff 40% 60%, pink 60% 80%, blue 80%)` | The 4px stripe over the header |
 | `--trans-fade` | `linear-gradient(90deg, var(--trans-blue), var(--trans-pink))` | The 2px underline of the current page or filter; the reading progress bar; the mark under a year in the timeline |
 
-These two colors are too light for text or for marks that carry data (1.8:1 and 1.9:1 on white). Use them as lines 2px to 4px thick, or as the 4px left edge of a call-out link. Text selection uses a pink tint, `#fbd3dc`.
+These two colors are too light for text or for marks that carry data (1.8:1 and 1.9:1 on white). Use them as lines 2px to 4px thick, or as the 4px left edge of a call-out link. Text selection uses a pink tint, `--selection`.
 
 ### Figures and charts
 
@@ -135,7 +169,7 @@ Load from Google Fonts:
 - Numbers in tables, charts, dates and the timeline use lining, tabular figures (`font-variant-numeric: tabular-nums lining-nums`).
 - A drop cap (Newsreader 700, about 3.4em, floated left) may open the first paragraph of a story. One per page.
 - No section numbers on the main site. In posts, section numbers are a setting.
-- Three families only. Do not add a fourth. Monospace is for code.
+- Three families only. Do not add a fourth. Monospace is for code. One exception: the Equation Workbench sets the math itself in STIX Two Text and loads it on that page only.
 
 ---
 
@@ -155,9 +189,11 @@ Load from Google Fonts:
 ## 5. Components
 
 ### Header and navigation
-A 4px `--trans-stripe` at the top of the page. Under it one row: the wordmark at the left (1.45rem tall; on the blog, followed by the label "Blog" after a thin divider) and the navigation at the right. The row ends with a 2px `--fg` rule.
+One row: the wordmark at the left (1.45rem tall; on the blog, followed by the label "Blog" after a thin divider) and the navigation at the right. The row ends with a 2px `--fg` rule.
 
 The navigation is the same on the two sites, in this order: **Home** (the main site), **Blog** (the blog's front page), **Archive** (the blog's archive), **Papers & Projects** (`/items/` on the main site). Links are Libre Franklin 500 in `--fg`, with an underline on hover. The link for the part of the site that the reader is in has `aria-current`, weight 700 and a 2px `--trans-fade` underline. When you add or rename a link, change the two sites together.
+
+On the main site the row ends with the dark mode button: a moon in light mode, a sun in dark mode, with no border and a 44px target. Its label says what it does ("Switch to dark mode"). Below `42rem` it sits on the wordmark's row. Without JavaScript it is hidden and the page is light.
 
 ### Footer
 A 1px `--fg` rule, then one row in the sans at `0.8rem` in `--muted`: the copyright line at the left, small links at the right. No disclaimer text.
@@ -176,7 +212,7 @@ A 2px `--fg` rule, then an h2 at the left and, when there is one, a small upperc
 Outlined, `1px solid --rule`, radius 3px, sans `0.7rem` to `0.75rem`, `--text-soft`. Tags that are links turn `--fg` with a `--fg` border on hover. On the home page, the tools of an area of expertise are tags under its description.
 
 ### Buttons
-Rectangles with a 1px `--fg` border and radius 3px. Sans 700, `0.72rem` to `0.75rem`, uppercase, tracking `+0.05em`. Secondary: white with `--fg` text; hover fill `--card-fill`. Primary: `--fg` with white text; hover `#333`. A row has one primary button at most. Filters are plain text buttons; the active one has the `--trans-fade` underline.
+Rectangles with a 1px `--fg` border and radius 3px. Sans 700, `0.72rem` to `0.75rem`, uppercase, tracking `+0.05em`. Secondary: `--bg` with `--fg` text; hover fill `--card-fill`. Primary: `--fg` with `--on-fg` text; hover `--fg-hover`. A row has one primary button at most. Filters are plain text buttons; the active one has the `--trans-fade` underline.
 
 ### Further information link
 A link block with a 1px `--fg` border and a 4px `--trans-pink` left edge: a pink label ("Further information"), a title in Newsreader 700, and one grey line that says where the link goes. Use it once on a page, for the one place the reader should go next.
@@ -207,11 +243,10 @@ Inline SVG sprite (`<symbol>` plus `<use>`), 1.6px round-capped strokes, sized `
 
 ## 6. Decoration
 
-There is no background art. The page is white.
+There is no background art. The page is white, or `#121212` in dark mode. Nothing sits above the header: the 4px stripe of the trans flag's colors was removed in January 2027.
 
 The only decoration is the trans flag's colors as thin lines:
 
-- the 4px stripe over the header, on every page;
 - the 2px fade under the current page in the navigation and under the active filter;
 - the reading progress bar on posts (3px, fixed to the top of the window);
 - the small fade under each year of the timeline;
@@ -257,7 +292,7 @@ Content is never hidden until a script runs. A page must be complete and readabl
 
 ## 9. Starting a new page
 
-1. On the main site, use `layout: default`. It loads the fonts, `paper.css`, the header, the footer and `paper.js`. On the blog, extend `blog.layout`.
+1. On the main site, use `layout: default`. It loads the fonts, `paper.css`, the header, the footer and `paper.js`. A tool with its own styles and script does the same and adds its own files, as `/missouri-results/` and `/equation-workbench/` do. Keep the script in a separate file, so that Jekyll does not read double braces in it as Liquid. On the blog, extend `blog.layout`.
 2. Put the content in a `.container`. Open the page with an eyebrow, an h1 and, if it helps, a standfirst (`.subtitle`).
 3. Build the content from the components above. Open each section with a section head or a kicker. Separate items with hairlines, not boxes.
 4. Use columns for short parallel content. Keep long text in a reading column.
@@ -265,11 +300,12 @@ Content is never hidden until a script runs. A page must be complete and readabl
 
 ### Checklist
 
-- [ ] White page, text in `--fg`, `--text-soft` or `--muted`, links in `--accent-blue`
+- [ ] White page by default, text in `--fg`, `--text-soft` or `--muted`, links in `--accent-blue`
 - [ ] Newsreader for titles, Source Serif 4 for reading, Libre Franklin for labels; no fourth font
 - [ ] Rules and hairlines in place of cards; no shadows, glow, gradients as fills or pill shapes
 - [ ] The shared header with its four links, and the current page marked with `aria-current`
 - [ ] Trans colors only as the thin lines in section 6; never as text
+- [ ] On the main site: checked in light and in dark mode, with no color outside the tokens
 - [ ] No emoji; icons are inline SVG
 - [ ] No section numbers and no hero that fills the screen
 - [ ] Images have `width`, `height` and `alt`, and `srcset` where large
@@ -292,7 +328,7 @@ The mark is "bri." in outlined serif letters with a blue-to-pink gradient and a 
 | `bri-wordmark-mono.svg` | One color (`currentColor`). Favicons, footers, one-ink print, or any surface where the gradient cannot show |
 | `favicon.svg`, `apple-touch-icon.png` | The mono "b." on an Ink tile |
 
-On the main site, `_includes/wordmark.html` places the mark inline. On the blog, `resources/views/blog/partials/wordmark.blade.php` does the same. The period takes `--wm-period` (`#0a0e13`), which gives the light variant on the white page. Pass a unique `id` for each use on a page.
+On the main site, `_includes/wordmark.html` places the mark inline. On the blog, `resources/views/blog/partials/wordmark.blade.php` does the same. The period takes `--wm-period`: `#0a0e13` in light mode and `#e6e6ec` in dark mode, which gives the right variant on each page. Pass a unique `id` for each use on a page.
 
 **Where it appears:** the header, once, 1.45rem tall. Everywhere else, write the name as text. The headline of the home page is the name in Newsreader, not the mark.
 
@@ -324,5 +360,7 @@ On the main site, `_includes/wordmark.html` places the mark inline. On the blog,
 - Google Fonts is loaded from a third party. For stricter privacy, self-host the three families.
 - The two sites define the same tokens in separate stylesheets. Nothing checks that they agree.
 - On the blog, the accents and fonts can be changed in Site settings, but `--fig-blue`, `--fig-pink` and the series colors are fixed.
-- `/personal-styling/` and the stand-alone tools still use the earlier dark design.
-- The image placeholder on `/items/` is a pale blue-to-pink tint (`#e3f4fc` to `#fdeef1`). It is the one gradient fill on the site.
+- `/personal-styling/` still uses the earlier design. `/election/` and `/fm27-guides/` have styles of their own.
+- The blog has no dark mode. Browser storage is separate for each subdomain, so a choice made on the main site does not reach it.
+- The series colors have no dark values yet. They are used only on the blog.
+- The image placeholder on `/items/` (`--placeholder`) is a faint blue-to-pink tint. It is the one gradient fill on the site.

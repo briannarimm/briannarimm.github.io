@@ -18,7 +18,6 @@
   --accent-pink: #94475f;
   --trans-blue: #5bcefa;
   --trans-pink: #f5a9b8;
-  --trans-stripe: linear-gradient(90deg, var(--trans-blue) 0 20%, var(--trans-pink) 20% 40%, #fff 40% 60%, var(--trans-pink) 60% 80%, var(--trans-blue) 80%);
   --trans-fade: linear-gradient(90deg, var(--trans-blue), var(--trans-pink));
   --fig-blue: #2f8fcb;
   --fig-pink: #d9588c;
@@ -84,7 +83,6 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- header and footer: the same as the blog's ---------- */
 .site-header { background: var(--bg); }
-.site-header::before { content: ""; display: block; height: 4px; background: var(--trans-stripe); }
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0 .8rem; border-bottom: 2px solid var(--fg); }
 .brand-group { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .brand { display: block; padding: .28rem; border-radius: 2px; }
