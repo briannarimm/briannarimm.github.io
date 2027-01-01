@@ -5,6 +5,36 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Dark mode. Light is the default; the system setting is not used. The choice is kept in localStorage
+// under "theme", the key the classic pages use, and head.html applies it before first paint.
+const themeToggle = document.querySelector("[data-theme-toggle]");
+if (themeToggle) {
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const isDark = () => root.dataset.theme === "dark";
+  const render = () => {
+    const label = isDark() ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+    themeToggle.querySelector("use").setAttribute("href", isDark() ? "#sun" : "#moon");
+    if (themeColor) themeColor.content = isDark() ? "#121212" : "#ffffff";
+  };
+  themeToggle.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage off: the choice lasts for this page */ }
+    render();
+  });
+  // Follow a choice made in another tab, or on another page before the Back button returned here.
+  const follow = () => {
+    try { root.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) { return; }
+    render();
+  };
+  window.addEventListener("storage", (e) => { if (e.key === "theme" || e.key === null) follow(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) follow(); });
+  themeToggle.hidden = false;
+  render();
+}
+
 // Papers & Projects: filter buttons, search, and empty state
 document.querySelectorAll("[data-collection]").forEach((grid) => {
   const scope = grid.closest("main") || document;

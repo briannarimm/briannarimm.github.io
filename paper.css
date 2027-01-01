@@ -2,6 +2,7 @@
  * briannaimm.com. The same newspaper look as the blog (blog.briannaimm.com): a white page, near-black
  * text, hairline rules, a headline serif for titles, a text serif for reading, and a Franklin-type
  * sans for small labels. The trans flag's blue and pink appear only as thin decoration.
+ * The page is light unless the reader turns on dark mode with the button in the header.
  * Pages with "layout: classic" keep the earlier design in style.css.
  */
 :root {
@@ -24,9 +25,42 @@
   --c: #4a5fc9;
   --wm-period: #0a0e13;
   --code-bg: #f3f3f1;
+  --on-fg: #fff; /* text on a solid --fg button */
+  --fg-hover: #333; /* that button under the pointer */
+  --selection: #fbd3dc;
+  --placeholder: linear-gradient(135deg, #e3f4fc, #fdeef1);
   --font-title: Newsreader, Georgia, "Times New Roman", serif;
   --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-ui: "Libre Franklin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/*
+ * Dark mode: the same page on near-black paper. Only a stored choice turns it on (head.html and
+ * paper.js set data-theme); the system setting does not. "screen" keeps printed pages light.
+ */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121212;
+    --fg: #ededeb;
+    --muted: #a3a3a0;
+    --text-soft: #cdcdca;
+    --card-fill: #1e1e1d;
+    --border: #343434;
+    --rule: #5c5c5a;
+    --accent-blue: #8fb8de;
+    --accent-pink: #e39db3;
+    --fig-blue: #4aa3dd;
+    --fig-pink: #e5709f;
+    --c: #93a1f2;
+    --wm-period: #e6e6ec;
+    --code-bg: #242423;
+    --on-fg: #121212;
+    --fg-hover: #cdcdca;
+    --selection: #6b3044;
+    --placeholder: linear-gradient(135deg, #1d3541, #45272f);
+  }
+  :root[data-theme="dark"] ::placeholder { color: var(--muted); opacity: 1; }
 }
 
 * { box-sizing: border-box; }
@@ -34,7 +68,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.5 var(--font-text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent-blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--fg); }
-::selection { background: #fbd3dc; color: var(--fg); }
+::selection { background: var(--selection); color: var(--fg); }
 :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3 { font-family: var(--font-title); font-weight: 700; letter-spacing: -.005em; color: var(--fg); }
 h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.12; margin: .2em 0 .35em; }
@@ -56,10 +90,16 @@ img { max-width: 100%; height: auto; }
 .brand { display: block; padding: .28rem; border-radius: 2px; }
 .brand .wordmark { display: block; height: 1.45rem; width: auto; }
 .wm-period { fill: var(--wm-period); }
-.nav-links { display: flex; gap: 1.5rem; align-items: center; white-space: nowrap; }
+.nav-links { margin-left: auto; display: flex; gap: 1.5rem; align-items: center; white-space: nowrap; }
 .nav-links a { color: var(--fg); font: 500 .8125rem/1.4 var(--font-ui); letter-spacing: .01em; text-decoration: none; }
 .nav-links a:hover { text-decoration: underline; }
 .nav-links a[aria-current] { padding-bottom: 3px; background: var(--trans-fade) 0 100% / 100% 2px no-repeat; font-weight: 700; }
+/* Dark mode button. The target is 44px; the negative margins keep the header its usual height and the icon on the right edge. */
+.theme-toggle { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin: -.375rem -.85rem -.375rem -.6rem; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--fg); font-size: 1.05rem; cursor: pointer; }
+.theme-toggle:hover { color: var(--muted); }
+.theme-toggle:focus-visible { outline-offset: -4px; }
+/* Hold its place until paper.js shows it, so the navigation does not move. Without JavaScript it takes no room. */
+@media (scripting: enabled) { .theme-toggle[hidden] { display: grid !important; visibility: hidden; } }
 
 .footer { margin-top: 2rem; padding-block: 0 2.5rem; color: var(--muted); font: 400 .8rem/1.5 var(--font-ui); }
 .footer > .container { padding-top: 1.25rem; border-top: 1px solid var(--fg); }
@@ -76,8 +116,8 @@ img { max-width: 100%; height: auto; }
 .badge { margin-left: .25rem; padding: .05rem .35rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); font: 500 .66rem/1.4 var(--font-ui); letter-spacing: .02em; text-transform: none; white-space: nowrap; }
 .button, .btn, .plink { display: inline-flex; align-items: center; gap: .3rem; padding: .45rem .8rem; border: 1px solid var(--fg); border-radius: 3px; background: var(--bg); color: var(--fg); font: 700 .72rem/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
 .button:hover, .btn:hover, .plink:hover { background: var(--card-fill); color: var(--fg); }
-.btn.primary, .plink.primary { background: var(--fg); color: #fff; }
-.btn.primary:hover, .plink.primary:hover { background: #333; color: #fff; }
+.btn.primary, .plink.primary { background: var(--fg); color: var(--on-fg); }
+.btn.primary:hover, .plink.primary:hover { background: var(--fg-hover); color: var(--on-fg); }
 
 /* ---------- home: the profile ---------- */
 .profile-head { padding: 1.5rem 0 1.1rem; }
@@ -181,7 +221,7 @@ img { max-width: 100%; height: auto; }
 .card { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.1rem; padding: .9rem 0; border-bottom: 1px solid var(--border); }
 .card-media { display: block; align-self: start; overflow: hidden; background: var(--card-fill); text-decoration: none; }
 .card-media img, .card-media .ph { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.card-media .ph { display: grid; place-items: center; background: linear-gradient(135deg, #e3f4fc, #fdeef1); }
+.card-media .ph { display: grid; place-items: center; background: var(--placeholder); }
 .card-media .ph span { color: var(--fg); font: 700 2rem/1 var(--font-title); }
 .card h2 { font-size: 1.3rem; line-height: 1.2; }
 .card .brief-text { max-width: 60rem; font-size: .88rem; -webkit-line-clamp: 3; line-clamp: 3; }
@@ -270,8 +310,9 @@ img { max-width: 100%; height: auto; }
   .item-body { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 42rem) {
-  .nav { align-items: flex-start; flex-direction: column; gap: .5rem; padding-block: .8rem .7rem; }
-  .nav-links { flex-wrap: wrap; gap: .3rem 1rem; }
+  .nav { position: relative; align-items: flex-start; flex-direction: column; gap: .5rem; padding-block: .8rem .7rem; }
+  .nav-links { margin-left: 0; flex-wrap: wrap; gap: .3rem 1rem; }
+  .theme-toggle { position: absolute; top: .8rem; right: 0; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
   .profile-grid { grid-template-columns: 1fr; gap: 1.25rem; }
   .profile-grid > * + * { padding-top: 1.1rem; border-top: 1px solid var(--border); }
