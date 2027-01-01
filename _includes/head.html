@@ -1,17 +1,18 @@
 <meta charset="utf-8">
-{%- if include.classic %}
 <script>
-  // Apply a stored theme choice before first paint. With no choice, CSS follows the system setting.
+  // Apply a stored theme choice before first paint. With no choice, a newspaper page is light and a
+  // classic page follows the system setting (style.css).
   (function () {
     try {
       var t = localStorage.getItem("theme");
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      {%- if include.classic %}
       // Reduce motion chosen in a page menu (personal styling). Adds to the system setting, never overrides it.
       if (localStorage.getItem("motion") === "reduce") document.documentElement.setAttribute("data-motion", "reduce");
+      {%- endif %}
     } catch (e) {}
   })();
 </script>
-{%- endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if page.title and page.url != "/" %}
 <title>{{ page.title | escape }} &middot; {{ site.title }}</title>
@@ -28,6 +29,7 @@
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
 {%- else %}
 <meta name="theme-color" content="#ffffff">
+<script>if (document.documentElement.dataset.theme === "dark") document.querySelector('meta[name="theme-color"]').content = "#121212";</script>
 {%- endif %}
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">

@@ -15,5 +15,7 @@
       <a href="https://blog.briannaimm.com/archive">Archive</a>
       <a href="{{ '/items/' | relative_url }}"{% if page.url == "/items/" %} aria-current="page"{% elsif in_items %} aria-current="true"{% endif %}>Papers &amp; Projects</a>
     </nav>
+    {%- comment -%} paper.js shows this button and keeps its icon and label right. {%- endcomment %}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" hidden><svg class="ico" aria-hidden="true"><use href="#moon"/></svg></button>
   </div>
 </header>
