@@ -20,6 +20,9 @@
 {%- endif %}
 {%- assign meta_desc = page.description | default: site.description | strip_html | strip_newlines | escape %}
 <meta name="description" content="{{ meta_desc }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
 {%- if include.classic %}
 <meta name="theme-color" content="#0a0e13" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
