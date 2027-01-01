@@ -14,16 +14,19 @@
   --nodata: #d4d4d1; --notup: #ebebe8; --tie: #a3a3a0;
   --track: #e6e6e3;
 }
-/* Dark page: the steps run the other way, so a wide margin is the brightest. */
-:root[data-theme="dark"] {
-  --D0: #24405f; --D1: #37659a; --D2: #5f97d6; --D3: #9fcbff;
-  --R0: #5c2a2a; --R1: #964443; --R2: #dc706e; --R3: #ffb0aa;
-  --O0: #4b2f50; --O1: #7d4d85; --O2: #c08bc8; --O3: #e5bfea;
-  --Y0: #1f453a; --Y1: #33705e; --Y2: #63ac95; --Y3: #a4d9c7;
-  --N0: #543b12; --N1: #855f1c; --N2: #c99538; --N3: #f0cb83;
-  --on-strong: #121212;
-  --nodata: #3a3a3a; --notup: #262626; --tie: #6a6a6a;
-  --track: #333333;
+/* Dark page: the steps run the other way, so a wide margin is the brightest. "screen" keeps printed
+   maps in the light colors, as paper.css does. */
+@media screen {
+  :root[data-theme="dark"] {
+    --D0: #24405f; --D1: #37659a; --D2: #5f97d6; --D3: #9fcbff;
+    --R0: #5c2a2a; --R1: #964443; --R2: #dc706e; --R3: #ffb0aa;
+    --O0: #4b2f50; --O1: #7d4d85; --O2: #c08bc8; --O3: #e5bfea;
+    --Y0: #1f453a; --Y1: #33705e; --Y2: #63ac95; --Y3: #a4d9c7;
+    --N0: #543b12; --N1: #855f1c; --N2: #c99538; --N3: #f0cb83;
+    --on-strong: #121212;
+    --nodata: #3a3a3a; --notup: #262626; --tie: #6a6a6a;
+    --track: #333333;
+  }
 }
 
 /* ---------- head, sections and filters ---------- */
@@ -96,7 +99,11 @@
 .legend .k { display: inline-block; width: .8rem; height: .7rem; margin-right: .35rem; vertical-align: -1px; }
 .legend span > svg { margin-right: .35rem; vertical-align: -2px; }
 /* The margin steps darken on the light page and lighten on the dark one; the legend says which. */
-:root[data-theme="dark"] .in-light, :root:not([data-theme="dark"]) .in-dark { display: none; }
+.in-dark { display: none; }
+@media screen {
+  :root[data-theme="dark"] .in-light { display: none; }
+  :root[data-theme="dark"] .in-dark { display: inline; }
+}
 
 /* ---------- a race: candidates, votes and bars ---------- */
 .swatch { display: inline-block; width: .65rem; height: .65rem; margin-right: .4rem; }
