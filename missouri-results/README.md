@@ -2,15 +2,15 @@
 
 A results page for Missouri's 2026 general election at `/missouri-results/`: the State Auditor race, Amendments 3, 6, 7 and 8, Proposition A, the Supreme Court retention vote, every U.S. House, State Senate and State House seat, judicial retention votes and circuit-court races, county offices, and local ballot questions, with county and district maps, a seat chart with supermajority markers, and flips measured against who held each seat before the election.
 
-The page is plain HTML, CSS and JavaScript. It draws the maps with [d3](https://d3js.org) and [topojson-client](https://github.com/topojson/topojson-client), loaded from cdnjs. There is no build step: the page reads the files in `data/` when it loads.
+The page uses the site's shared layout (`layout: default`), so its header, footer, fonts and base styles come from `paper.css` and `_includes/`. The rest is plain HTML, CSS and JavaScript. It draws the maps with [d3](https://d3js.org) and [topojson-client](https://github.com/topojson/topojson-client), loaded from cdnjs. The only build step is the site's own Jekyll build: the page reads the files in `data/` when it loads.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | The page: header, map, panels, seat chart, table. |
-| `app.css` | Styles. Uses the site's tokens from `DESIGN.md` plus an election palette (blue, red, purple, and sage/amber for Yes/No). |
-| `app.js` | Loads the data, draws the maps and charts, handles the views. |
+| `index.html` | The page's content, with Jekyll front matter: headline, tabs, map, panels, seat chart, table, notes. |
+| `app.css` | Styles for this page only, on top of the tokens in `paper.css` (see `DESIGN.md`). It holds the election palette: blue, red, purple, and sage/amber for Yes/No, four margin steps each, with a second set of values under `:root[data-theme="dark"]`. |
+| `app.js` | Loads the data, draws the maps and charts, handles the views. It refers to colors only as CSS variables, so a change of theme needs no redraw. |
 | `data/results.csv` | Every result, one row per candidate (or Yes/No) per county or district. Columns: `race, district, unit, unit_id, choice, party, votes, reporting, winner`. |
 | `data/meta.json` | When the statewide count was captured and which county files it came from. |
 | `data/holders.json` | Who held each seat before the election, used to find flips. |
@@ -48,4 +48,4 @@ Every number on the site was re-checked against its source on Nov 7:
 2. Run `python3 tools/parse_enr.py TXT_DIR data/results.csv` to rebuild `results.csv` and `meta.json`.
 3. Reload the page. No other step is needed.
 
-`tools/build_inline.py` bundles everything into a single HTML file, for sharing the page outside the site.
+`tools/build_inline.py` bundles everything into a single HTML file, for sharing the page outside the site. It was written for the earlier stand-alone page. It reads `index.html` as a complete HTML document, so it does not work with the shared layout until it is updated.
