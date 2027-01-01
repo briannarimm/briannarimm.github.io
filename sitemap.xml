@@ -4,7 +4,7 @@ permalink: /sitemap.xml
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- assign groups = "pages,apps,guides" | split: "," %}
+{%- assign groups = "pages,apps" | split: "," %}
 {%- for g in groups %}
 {%- for p in site.data.sitemap[g] %}
 {%- if p.xml %}
